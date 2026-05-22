@@ -1,0 +1,139 @@
+﻿<template id="imageUploaderTemplate">
+
+    <input type="file"
+           name="fileImg___IDX__"
+           id="fileImg___IDX__"
+           accept="image/jpeg,image/png,image/gif"
+           class="hidden"
+           onchange="(function(i){
+           var f=this.files[0];
+           if(!f) return;
+           var ok=[
+           'image/jpeg' ,
+           'image/png' ,
+           'image/gif'
+           ].indexOf(f.type)>-1;
+
+    if(!ok){
+    alert('JPG, PNG or GIF only');
+    this.value='';
+    return;
+    }
+
+    if(f.size>10485760){
+    alert('Max 10 MB');
+    this.value='';
+    return;
+    }
+
+    var r=new FileReader();
+
+    r.onload=function(e){
+
+    document.getElementById('imgPreview_'+i)
+    .src=e.target.result;
+
+    document.getElementById('imgPreview_'+i)
+    .classList.remove('hidden');
+
+    document.getElementById('imgEmpty_'+i)
+    .classList.add('hidden');
+
+    document.getElementById('imgOverlay_'+i)
+    .classList.remove('hidden');
+
+    document.getElementById('imgOverlay_'+i)
+    .classList.add('flex');
+    };
+
+    r.readAsDataURL(f);
+
+    }).call(this,__IDX__)"
+    />
+
+
+
+    <div onclick="document.getElementById('fileImg___IDX__').click()"
+         class="
+            relative
+            w-full
+            aspect-video
+            rounded-xl
+            border-2
+            border-dashed
+            border-[var(--border)]
+            bg-[var(--bg-light)]
+            flex
+            items-center
+            justify-center
+            overflow-hidden
+            cursor-pointer
+            group
+            hover:border-[var(--primary)]
+            transition
+        ">
+
+        <div id="imgEmpty___IDX__"
+             class="
+                flex
+                flex-col
+                items-center
+                gap-2
+                text-[var(--text-muted)]
+                select-none
+                pointer-events-none
+            ">
+            <i data-lucide="image-plus"
+               width="36"
+               height="36"
+               class="opacity-40"></i>
+
+            <p class="text-xs">
+                Click to upload image
+            </p>
+        </div>
+
+
+
+        <img id="imgPreview___IDX__"
+             src="#"
+             class="
+                hidden
+                absolute
+                inset-0
+                w-full
+                h-full
+                object-cover
+            " />
+
+
+
+        <div id="imgOverlay___IDX__"
+             class="
+                hidden
+                absolute
+                inset-0
+                bg-black/40
+                items-center
+                justify-center
+                gap-1
+                text-white
+                text-xs
+                font-semibold
+                opacity-0
+                group-hover:opacity-100
+                transition
+                pointer-events-none
+            ">
+            <i data-lucide="pencil"
+               width="14"
+               height="14"></i>
+
+            <span>
+                Change
+            </span>
+        </div>
+
+    </div>
+
+</template>

@@ -1,0 +1,130 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site-Admin.master.cs" Inherits="Vocademy___WAPP_Assignment.Master.Site_Admin" %>
+<%@ Register Src="~/Controls/Layout/Sidebar.ascx" TagPrefix="Component" TagName="Sidebar" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>View Users</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Your CSS -->
+    <link href="~/Content/site.css" rel="stylesheet" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                lucide.createIcons();
+            });
+    </script>
+</head>
+
+<body 
+    class="
+        flex flex-col
+        min-h-screen
+        bg-[var(--bg-dark)] text-[var(--text)]
+    "
+>
+    <form runat="server" class="flex flex-col min-h-screen w-full">
+
+        <div class="md:hidden flex items-center bg-[var(--bg)] text-white p-3 box-shadow">
+            <button type="button" onclick="toggleSidebar()" class="text-xl mr-3 text-[var(--primary)]">
+                <i data-lucide="menu"></i>  
+            </button>
+            <span class="text-xl text-[var(--primary)] font-bold tracking-tight">Vocademy</span>
+        </div>
+
+        <div class="flex min-h-screen w-full">
+
+            <Component:Sidebar runat="server" ID="SidebarComponent" />
+
+            <!-- blur (for mobile) -->
+            <div 
+                id="overlay"
+                onclick="toggleSidebar()"
+                class="fixed inset-0 bg-black bg-opacity-50 hidden overflow-hidden"
+            ></div>
+
+                <main class="flex-1 p-6 w-[50%] md:ml-64">
+
+                     <!-- top bar (breadcrumbs) -->
+                    <div
+                        class="
+                            flex items-center justify-between
+                            px-6 py-3
+                            bg-[var(--bg-light)]
+                            rounded-[var(--square)] box-shadow
+                        "
+                    >
+                        <div>
+                            <div class="text-lg text-[var(--text)] font-normal">
+                                <asp:ContentPlaceHolder ID="Title" runat="server" />
+                            </div>
+
+                            <nav 
+                                class="
+                                    inline-flex items-center gap-2 
+                                    w-fit
+                                    px-4 py-1
+                                    bg-gradient
+                                    text-sm
+                                    rounded-[var(--square)] depth-shadow
+                                "
+                            >
+                                <asp:ContentPlaceHolder ID="Breadcrumbs" runat="server" />
+                            </nav>
+                        </div>
+
+                        <button 
+                            type="button"
+                            onclick="toggleTheme()"
+                            class="p-2 rounded-[var(--square)] hover:bg-[var(--bg)] transition"
+                        >
+                            <i data-lucide="moon" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <!-- injected components -->
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+
+        </div>
+    </form>
+</body>
+</html>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+    }
+</script>
+
+<script>
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute("data-theme");
+
+        if (current === "dark") {
+            html.removeAttribute("data-theme");
+            localStorage.setItem("theme", "light");
+        } else {
+            html.setAttribute("data-theme", "dark");
+            localStorage.setItem("theme", "dark");
+        }
+    }
+
+    (function () {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+        }
+    })();
+</script>

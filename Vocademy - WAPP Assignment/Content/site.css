@@ -1,0 +1,120 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Colours */
+    --bg-dark: oklch(0.92 0.015 253);
+    --bg: oklch(0.96 0.015 253);
+    --bg-light: oklch(1 0.015 253);
+    --text: oklch(0.15 0.03 253);
+    --text-muted: oklch(0.4 0.03 253);
+    --highlight: oklch(1 0.03 253);
+    --border: oklch(0.6 0.03 253);
+    --border-muted: oklch(0.7 0.03 253);
+    --primary: oklch(0.4 0.1 253);
+    --secondary: oklch(0.4 0.1 73);
+    --danger: oklch(0.5 0.05 30);
+    --danger-hover: oklch(0.58 0.07 30);
+    --warning: oklch(0.5 0.05 100);
+    --success: oklch(0.5 0.05 160);
+    --info: oklch(0.5 0.05 260);
+    --gradient: linear-gradient(0deg, var(--bg) 97%, var(--bg-light));
+    --gradient-hover: linear-gradient( 0deg, var(--bg), var(--bg-light) );
+    /* Rounded Radius */
+    --radius: 1.5rem;
+    --square: 0.5rem;
+    /* Shadows */
+    --shadow-s: inset 0 1px 2px #ffffff30, 0 1px 2px #00000030, 0 2px 4px #00000015;
+    --shadow-m: 0px 2px 2px oklch(0 0 0 / 0.2), 0px 4px 4px oklch(0 0 0 / 0.1);
+    --shadow-l: inset 0 1px 2px #ffffff70, 0 4px 6px #00000030, 0 6px 10px #00000015;
+    /* Fonts */
+    --font-sans: 'Segoe UI', 'Segoe UI Light', 'Segoe UI Semilight', sans-serif;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 600;
+    /* Animations */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    /* Helpers */
+    --border-card: solid 1px var(--bg);
+    --depth: inset 0 4px 8px rgba(0, 0, 0, 0.22), inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* Colours (Dark Mode) */
+[data-theme="dark"] {
+    --bg-dark: oklch(0.1 0.015 253);
+    --bg: oklch(0.15 0.015 253);
+    --bg-light: oklch(0.2 0.015 253);
+    --text: oklch(0.96 0.03 253);
+    --text-muted: oklch(0.76 0.03 253);
+    --highlight: oklch(0.5 0.03 253);
+    --border: oklch(0.4 0.03 253);
+    --border-muted: oklch(0.3 0.03 253);
+    --primary: oklch(0.76 0.1 253);
+    --secondary: oklch(0.76 0.1 73);
+    --danger: oklch(0.7 0.05 30);
+    --danger-hover: oklch(0.78 0.07 30);
+    --warning: oklch(0.7 0.05 100);
+    --success: oklch(0.7 0.05 160);
+    --info: oklch(0.7 0.05 260);
+    --gradient: linear-gradient(0deg, var(--bg) 97%, var(--bg-light));
+    --gradient-hover: linear-gradient(0deg, var(--bg), var(--bg-light));
+    --border-card: solid 1px var(--border-muted);
+    --depth: inset 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.06), inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+}
+
+html {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+body {
+    width: 100% !important;
+    min-height: 100% !important;
+}
+
+/* Component Constants */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--border-muted) 15%, transparent);
+}
+
+/* Custom Styling */
+.bg-gradient {
+    background: var(--gradient);
+}
+
+.shadow-l {
+    box-shadow: var(--shadow-l);
+}
+
+.card {
+    background: var(--gradient);
+    box-shadow: var(--shadow-m);
+}
+
+.button-shadow {
+    box-shadow: var(--shadow-l);
+    border-top: 2px solid var(--highlight);
+}
+
+.depth-shadow {
+    box-shadow: var(--depth);
+}
+
+.box-shadow {
+    box-shadow: var(--shadow-m);
+}
