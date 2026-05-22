@@ -4,6 +4,7 @@ using System.Configuration;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Routing;
 using System.Web.Security;
 using System.Web.SessionState;
 using System.Web.UI;
@@ -22,6 +23,12 @@ namespace Vocademy___WAPP_Assignment
                 CdnPath = "https://code.jquery.com/jquery-3.7.0.min.js",
                 CdnDebugPath = "https://code.jquery.com/jquery-3.7.0.js"
             });
+
+            RouteTable.Routes.MapPageRoute(
+                "DefaultRoute",
+                "",
+                "~/Pages/Auth/Login.aspx"
+            );
         }
 
         protected void Session_Start(object sender, EventArgs e)
