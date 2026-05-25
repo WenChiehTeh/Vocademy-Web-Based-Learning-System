@@ -1,0 +1,70 @@
+﻿<template id="imageUploaderTemplate">
+
+    <div class="image-uploader-container">
+
+        <input 
+            type="file"
+            name="fileImg___IDX__"
+            id="fileImg___IDX__"
+            accept="image/jpeg,image/png,image/gif"
+            class="hidden image-input" 
+        />
+
+        <div class="
+                image-upload-box
+                flex justify-center items-center
+                relative w-full
+                bg-[var(--bg-light)]
+                rounded-[var(--radius)]
+                border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)]
+                transition cursor-pointer overflow-hidden aspect-video group
+            "
+        >
+
+            <div
+                 id="imgEmpty___IDX__"
+                 class="
+                    flex flex-col items-center gap-2
+                    group-hover:opacity-100
+                    text-[var(--text-muted)]
+                    pointer-events-none select-none
+                    transition
+                "
+            >
+                <i data-lucide="image-plus"width="36" height="36"class="opacity-40 text-[var(--text)]"></i>
+                <p class="text-xs text-[var(--text)]">Click to upload image</p>
+            </div>
+
+            <img
+                 id="imgPreview___IDX__"
+                 src="#"
+                 class="
+                    hidden absolute inset-0
+                    w-full h-full
+                    object-cover
+                "
+            />
+
+
+
+            <div id="imgOverlay___IDX__"
+                 class="
+                    flex items-center justify-center gap-1
+                    absolute inset-0
+                    bg-black/40
+                    text-white text-xs font-semibold
+                    opacity-0
+                    group-hover:opacity-100
+                    transition
+                    pointer-events-none
+                "
+            >
+                <i data-lucide="pencil" width="14" height="14"></i>
+                <span>Change</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</template>

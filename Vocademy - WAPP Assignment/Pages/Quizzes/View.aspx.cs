@@ -69,7 +69,9 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                             difficulty = reader["Difficulty"].ToString(),
                             languageName = reader["Language"].ToString(),
                             createdBy = Convert.ToInt32(reader["CreatedBy"]),
-                            isApproved = Convert.ToBoolean(reader["IsApproved"]),
+                            isApproved = reader["IsApproved"] == DBNull.Value
+                                ? (bool?) null
+                                : Convert.ToBoolean(reader["IsApproved"]),
                             questions = new List<QuestionDto>()
                         };
                     }

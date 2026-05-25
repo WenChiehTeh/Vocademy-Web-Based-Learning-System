@@ -15,7 +15,7 @@ namespace Vocademy___WAPP_Assignment.DTOs
         public int languageId { get; set; }
         public string languageName { get; set; }
         public int createdBy { get; set; }
-        public bool isApproved { get; set; }
+        public bool? isApproved { get; set; }
         public List<QuestionDto> questions { get; set; }
     }
 }

@@ -2,13 +2,13 @@
 
 <div class="space-y-4">
 
-    <asp:HiddenField ID="DataTableDeleteId" runat="server" />
-    <asp:HiddenField ID="DataTableActionName" runat="server" />
+    <asp:HiddenField ID="DataTableModalId" runat="server" />
+    <asp:HiddenField ID="DataTableModalAction" runat="server" />
     <asp:HiddenField ID="DataTableModalTitle" runat="server" />
     <asp:HiddenField ID="DataTableModalBody" runat="server" />
     <asp:HiddenField ID="DataTableModalButtonText" runat="server" />
     <div 
-        id="DataTableDeleteModal" 
+        id="DataTableModal" 
         class="fixed inset-0 bg-black/60 hidden z-[999]"
         style="display:none; align-items:center; justify-content:center;"
     >
@@ -18,13 +18,13 @@
             <!-- Header -->
             <div class="mb-2">
                 <h2 class="text-lg font-semibold text-[var(--text)]">
-                    <span id="DataTableDeleteTitle" runat="server"></span>
+                    <span id="DataTableModalTitleSpan" runat="server"></span>
                 </h2>
             </div>
 
             <!-- Body -->
             <p class="text-[var(--text-muted)] mb-6 leading-relaxed">
-                <span id="DataTableDeleteBody" runat="server"></span>
+                <span id="DataTableModalBodySpan" runat="server"></span>
             </p>
 
             <!-- Buttons -->
@@ -32,9 +32,9 @@
 
                 <asp:Button 
                     runat="server"
-                    ID="DataTableDeleteCancelBtn"
+                    ID="DataTableModalCancelBtn"
                     Text="Cancel"
-                    OnClientClick="closeDataTableDeleteModal(); return false;"
+                    OnClientClick="closeDataTableModal(); return false;"
                     CssClass="
                         px-4 py-2 
                         text-[var(--bg-dark)] font-semibold
@@ -45,9 +45,9 @@
 
                 <asp:Button 
                     runat="server"
-                    ID="DataTableDeleteConfirmBtn"
+                    ID="DataTableModalConfirmBtn"
                     Text="Continue"
-                    OnClick="DataTableConfirmDeleteClick"
+                    OnClick="DataTableConfirmClick"
                     CssClass="
                         px-4 py-1.5
                         text-[var(--bg-dark)] font-semibold 
@@ -179,82 +179,40 @@
 
     function debounceSearch(input) {
         clearTimeout(searchTimeout);
-
         searchTimeout = setTimeout(() => {
             __doPostBack('<%= this.UniqueID %>', '');
-        }, 400); // 400ms delay
+        }, 400);
     }
-</script>
 
-<script>
-    let selectedId = null;
-
-    function openDataTableDeleteModal(btn) {
-
+    function openDataTableModal(btn) {
         const id = btn.getAttribute("data-id");
-
         const action = btn.getAttribute("data-action");
+        const title = btn.getAttribute("data-title");
+        const body = btn.getAttribute("data-body");
+        const buttonText = btn.getAttribute("data-button-text");
+        const buttonCss = btn.getAttribute("data-button-css");
 
-        const title =
-            btn.getAttribute("data-title");
+        document.getElementById("<%= DataTableModalId.ClientID %>").value = id;
+        document.getElementById("<%= DataTableModalAction.ClientID %>").value = action;
 
-        const body =
-            btn.getAttribute("data-body");
+        const defaultTitle = "<%= ModalTitle %>";
+        const defaultBody = "<%= ModalBody %>";
+        const defaultButtonText = "<%= ModalButtonText %>";
 
-        const buttonText =
-            btn.getAttribute("data-button-text");
+        document.getElementById("<%= DataTableModalTitleSpan.ClientID %>").innerText = title || defaultTitle;
+        document.getElementById("<%= DataTableModalBodySpan.ClientID %>").innerText = body || defaultBody;
 
-        document.getElementById(
-        "<%= DataTableDeleteId.ClientID %>"
-    ).value = id;
+        const confirmBtn = document.getElementById("<%= DataTableModalConfirmBtn.ClientID %>");
+        confirmBtn.value = buttonText || defaultButtonText;
 
-        document.getElementById(
-        "<%= DataTableActionName.ClientID %>"
-    ).value = action;
+        if (buttonCss) {
+            confirmBtn.className = buttonCss;
+        }
 
-        // DEFAULTS FROM SERVER
-
-        const defaultTitle =
-        "<%= DeleteModalTitle %>";
-
-        const defaultBody =
-        "<%= DeleteModalBody %>";
-
-    const defaultButtonText =
-        "<%= DeleteButtonText %>";
-
-    // TITLE
-
-    document.getElementById(
-        "<%= DataTableDeleteTitle.ClientID %>"
-    ).innerText =
-        title || defaultTitle;
-
-    // BODY
-
-    document.getElementById(
-        "<%= DataTableDeleteBody.ClientID %>"
-    ).innerText =
-        body || defaultBody;
-
-    // BUTTON
-
-    const confirmBtn =
-        document.getElementById(
-            "<%= DataTableDeleteConfirmBtn.ClientID %>"
-        );
-
-        confirmBtn.value =
-            buttonText || defaultButtonText;
-
-        // OPTIONAL BUTTON STYLE
-
-        document.getElementById(
-            "DataTableDeleteModal"
-        ).style.display = "flex";
+        document.getElementById("DataTableModal").style.display = "flex";
     }
 
-    function closeDataTableDeleteModal() {
-        document.getElementById("DataTableDeleteModal").style.display = "none";
+    function closeDataTableModal() {
+        document.getElementById("DataTableModal").style.display = "none";
     }
 </script>

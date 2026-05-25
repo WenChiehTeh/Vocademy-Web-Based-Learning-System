@@ -1,0 +1,110 @@
+﻿<template id="audioUploaderTemplate">
+
+    <div class="audio-uploader-container">
+
+        <input 
+            type="file"
+            name="fileAud___IDX__"
+            id="fileAud___IDX__"
+            accept="audio/mpeg,audio/wav,audio/ogg,audio/aac,audio/flac"
+            class="hidden audio-input" 
+        />
+
+        <div class="
+                audio-upload-box
+                flex flex-col items-center justify-center gap-2
+                py-6
+                relative w-full
+                bg-[var(--bg-light)]
+                rounded-[var(--radius)]
+                border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)]
+                transition cursor-pointer group
+            "
+        >
+
+            <div 
+                id="audIdle___IDX__"
+                class="
+                    flex flex-col items-center gap-2
+                    group-hover:opacity-100
+                    text-[var(--text-muted)]
+                    pointer-events-none select-none
+                    transition
+                "
+            >
+                <i data-lucide="music" width="34" height="34"class="opacity-40"></i>
+                <p class="text-xs text-[var(--text)]">Click to upload audio</p>
+            </div>
+
+            <div 
+                id="audChosen___IDX__"
+                class="
+                    hidden flex-col items-center gap-1
+                    pointer-events-none
+                "
+            >
+                <i data-lucide="file-audio" width="30" height="30"class="text-[var(--primary)]"></i>
+                <p id="audName___IDX__" class="max-w-[200px] text-xs font-medium text-[var(--text)] truncate"></p>
+            </div>
+
+            <div id="audOverlay___IDX__"
+                class="
+                    absolute inset-0
+                    flex items-center justify-center gap-1
+                    rounded-[var(--radius)]
+                    bg-black/40
+                    text-white text-xs font-semibold
+                    opacity-0
+                    transition
+                    pointer-events-none
+                    group-hover:opacity-100
+                "
+            >
+                <i data-lucide="pencil" width="14" height="14"></i>
+                <span>Change</span>
+            </div>
+
+        </div>
+
+        <div id="audPlayer___IDX__"
+             class="
+                hidden
+                flex items-center justify-between gap-3
+                px-4 py-3 mt-3
+                bg-[var(--bg-light)]
+                rounded-[var(--square)]
+                border border-[var(--border)]
+            ">
+
+            <div class="flex items-center gap-3 min-w-0">
+
+                <div class="
+                        w-9 h-9
+                        rounded-full
+                        bg-[var(--primary)]
+                        flex items-center justify-center
+                        shrink-0
+                    ">
+
+                    <button type="button" id="audPlayBtn___IDX__" class=" flex items-center justify-center text-[var(--bg-dark)]">
+                        <i data-lucide="play" id="audPlayIcon___IDX__" width="16"height="16"></i>
+                    </button>
+
+                </div>
+
+                <div class="min-w-0">
+
+                    <p id="audPlayerName___IDX__" class="text-sm font-medium text-[var(--text)] truncate max-w-[220px]"></p>
+                    <p class="text-xs text-[var(--text-muted)]">Audio file</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <audio id="audEl___IDX__" class="hidden" preload="metadata"></audio>
+
+    </div>
+
+</template>

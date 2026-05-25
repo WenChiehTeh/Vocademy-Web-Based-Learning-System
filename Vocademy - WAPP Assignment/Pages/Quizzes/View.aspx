@@ -2,6 +2,7 @@
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
 
+<%-- 1shot JSON --%>
 <asp:HiddenField ID="QuizJson" runat="server" />
 
 <div class="max-w-4xl mx-auto py-10 px-4 space-y-6">
@@ -31,305 +32,324 @@
 
 </div>
 
-<script>
-(function () {
-
-    const data = document.getElementById('<%= QuizJson.ClientID %>').value;
-
-    if (!data) {
-        return;
-    }
-
-    const quizData = JSON.parse(data);
-
-    console.log(quizData);
-
-    document.getElementById('title').textContent = quizData.title;
-    document.getElementById('difficulty').textContent = quizData.difficulty;
-    document.getElementById('language').textContent = quizData.languageName;
-    document.getElementById('description').textContent = quizData.description || '';
-
-    const difficulty = document.getElementById('difficulty');
-    switch (quizData.difficulty) {
-        case "Beginner":
-            difficulty.style.backgroundColor = "var(--success)";
-            break;
-
-        case "Intermediate":
-            difficulty.style.backgroundColor = "var(--warning)";
-            break;
-
-        case "Hard":
-            difficulty.style.backgroundColor = "var(--danger)";
-            break;
-    }
-
-    const container = document.getElementById('questionsContainer');
-    quizData.questions.forEach(function (question, index) {
-        const card = document.createElement('div');
-        card.className = `
+<template id="questionCardTemplate">
+    <div
+        class="
             bg-gradient
             border-[var(--border-card)] border-t border-t-[var(--highlight)]
             rounded-[var(--radius)] box-shadow overflow-hidden
-            overflow-hidden
-        `;
+        "
+    >
 
-        let mediaHtml = '';
+        <div
+            class="
+                flex justify-between items-center
+                px-5 py-4
+                bg-[var(--primary)]
+                box-shadow
+            "
+        >
+            <div class="
+                flex items-center gap-2
+                text-sm text-[var(--bg-light)] font-semibold uppercase
+                tracking-widest
+            ">
+                <i data-lucide="circle-help" width="15" height="15"></i>
+                <span class="question-number"></span>
+            </div>
+        </div>
 
-        // TEXT
-        if (question.type === 'text') {
+        <div class="question-body p-5 space-y-5"></div>
 
-            mediaHtml = `
-                <div class="space-y-2">
-                    <p class="
-                        text-lg
-                        font-medium
-                        text-[var(--text)]
-                        leading-relaxed
-                    ">
-                        ${escapeHtml(question.question || '')}
-                    </p>
-                </div>
-            `;
-        }
+    </div>
+</template>
 
-        // IMAGE
-        else if (question.type === 'image') {
+<template id="textQuestionTemplate">
+    <div class="space-y-2">
+        <p class="question-text text-lg font-medium text-[var(--text)] leading-relaxed"></p>
+    </div>
+</template>
 
-            mediaHtml = `
-                <div class="space-y-3">
-                    
-                    <img
-                        src="${question.filePath}"
-                        alt="Question Image"
-                        class="
-                            w-full
-                            max-h-[400px]
-                            object-cover
-                            rounded-[var(--square)]
-                            border border-[var(--border)]
-                        "
-                    />
+<template id="imageQuestionTemplate">
+    <div class="space-y-3">
 
-                    ${
-                        question.caption
-                        ? `
-                            <p class="
-                                text-sm
-                                italic
-                                text-[var(--text-muted)] text-center
-                            ">
-                                ${escapeHtml(question.caption)}
-                            </p>
-                        `
-                        : ''
-                    }
+        <img
+            class="
+                question-image
+                w-full
+                max-h-[400px]
+                object-cover
+                rounded-[var(--square)]
+                border border-[var(--border)]
+            "
+        />
 
-                </div>
-            `;
-        }
+        <p class="
+            question-caption
+            hidden
+            text-sm text-[var(--text-muted)] italic text-center
+        "></p>
 
-        // AUDIO
-        else if (question.type === 'audio') {
+    </div>
+</template>
 
-            const fileName = question.filePath.split('/').pop();
+<template id="audioQuestionTemplate">
+    <div class="space-y-3">
 
-            mediaHtml = `
-                <div class="space-y-3">
+        <div class="
+                flex items-center justify-between gap-3
+                px-4 py-3
+                bg-[var(--bg-light)]
+                border border-[var(--border)]
+                rounded-[var(--radius)]
+            ">
 
-                    <div class="
-                        flex items-center justify-between gap-3
-                        px-4 py-3
-                        bg-[var(--bg-light)]
-                        border border-[var(--border)]
-                        rounded-[var(--radius)]
-                    ">
+            <div class="flex items-center gap-3 min-w-0">
 
-                        <div class="flex items-center gap-3 min-w-0">
-
-                            <button
-                                type="button"
-                                onclick="
-                                    const audio = document.getElementById('audio_${index}');
-                                    
-                                    if (!audio) {
-                                        return;
-                                    }
-
-                                    if (audio.paused) {
-                                        audio.play();
-                                        this.innerHTML = '<i data-lucide=\\'pause\\' width=\\'16\\' height=\\'16\\'></i>';
-                                    } else {
-                                        audio.pause();
-                                        this.innerHTML = '<i data-lucide=\\'play\\' width=\\'16\\' height=\\'16\\'></i>';
-                                    }
-                                "
-                                class="
-                                    flex items-center justify-center
-                                    w-9 h-9 shrink-0
-                                    rounded-full
-                                    bg-[var(--primary)] hover:bg-[var(--secondary)]
-                                    text-[var(--bg-dark)]
-                                    transition
-                                "
-                            >
-                                <i data-lucide="play" width="14" height="16"></i>
-                            </button>
-
-                            <div class="min-w-0">
-                                ${question.caption
-                                    ?
-                                    `
-                                        <p class="
-                                            text-sm font-medium
-                                            text-[var(--text)]
-                                            truncate
-                                        ">
-                                            ${escapeHtml(question.caption)}
-                                        </p>
-                                    `
-                                    : ''
-                                }
-                            </div>
-                        </div>
-                    </div>
-                    <audio id="audio_${index}" style="display:none;">
-                        <source src="${question.filePath}" />
-                    </audio>
-                </div>
-            `;
-        }
-
-        let choicesHtml = '';
-
-        question.choices.forEach(function (choice, choiceIndex) {
-
-            const isCorrect = choice.correct;
-
-            choicesHtml += `
-                <div
+                <button
+                    type="button"
                     class="
-                        flex items-center gap-3
-                        p-3
-                        bg-[var(--bg-light)]
-                        rounded-[var(--square)]
-                        border
+                        audio-play-btn
+                        flex items-center justify-center
+                        w-9 h-9 shrink-0
+                        rounded-full
+                        bg-[var(--primary)]
+                        hover:bg-[var(--secondary)]
+                        text-[var(--bg-dark)]
                         transition
-                        ${isCorrect
-                            ?
-                                `border-[var(--success)]`
-                            :
-                                `border-[var(--border)]`
-                        }
                     "
                 >
-
-                    <div
-                        class="
-                            flex items-center justify-center
-                            shrink-0
-                            w-5 h-5
-                            rounded-full
-                            ${isCorrect
-                                ?
-                                    `
-                                        bg-[var(--success)]
-                                        text-[var(--bg-dark)]
-                                    `
-                                :
-                                    `
-                                        border border-[var(--border)]
-                                    `
-                            }
-                        "
-                    >
-
-                        ${isCorrect
-                            ?
-                                `
-                                    <i data-lucide="check" width="12" height="12"></i>
-                                `
-                            : ''
-                        }
-
-                    </div>
-
-                    <span
-                        class="
-                            text-sm
-                            ${isCorrect
-                                ?
-                                    `
-                                        text-[var(--success)]
-                                        font-medium
-                                    `
-                                :
-                                    `
-                                        text-[var(--text)]
-                                    `
-                            }
-                        "
-                    >
-                        ${escapeHtml(choice.text)}
-                    </span>
-
-                </div>
-            `;
-        });
-
-        card.innerHTML = `
-            <div
-                class="
-                    flex justify-between items-center
-                    px-5 py-4
-                    bg-[var(--primary)]
-                    box-shadow
-                "
-            >
-                <div class="
-                    flex items-center gap-2
-                    text-sm text-[var(--bg-light)] font-semibold uppercase
-                    tracking-widest
-                ">
-                    <i
-                        data-lucide="circle-help"
-                        width="14"
-                        height="14"
+                    <i data-lucide="play" width="14" height="16"
                     ></i>
+                </button>
 
-                    <span>
-                        Question ${index + 1}
-                    </span>
-                </div>
-            </div>
-
-            <div class="p-5 space-y-5">
-
-                ${mediaHtml}
-
-                <div class="space-y-3">
-                    ${choicesHtml}
+                <div class="min-w-0">
+                    <p class="audio-caption hidden text-sm font-medium text-[var(--text)] truncate"></p>
                 </div>
 
             </div>
-        `;
 
-        container.appendChild(card);
-    });
+        </div>
 
-    function escapeHtml(value) {
+        <audio class="audio-element hidden"></audio>
 
-        if (!value) return '';
+    </div>
 
-        return value
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
-    }
+</template>
 
-})();
+<template id="choiceTemplate">
+    <div class="
+            choice-row
+            flex items-center gap-3
+            p-3
+            bg-[var(--bg-light)]
+            rounded-[var(--square)]
+            border transition
+        ">
+
+        <div class="
+                choice-indicator
+                flex items-center justify-center
+                shrink-0
+                w-5 h-5
+                rounded-full
+            ">
+        </div>
+
+        <span class="choice-text text-sm"></span>
+
+    </div>
+</template>
+
+<script>
+    (function () {
+        const data =document.getElementById('<%= QuizJson.ClientID %>').value;
+
+        if (!data) {
+            return;
+        }
+
+        const quizData = JSON.parse(data);
+
+        initializeQuizDetails(quizData);
+        renderQuestions(quizData.questions);
+        lucide.createIcons();
+
+        function initializeQuizDetails(quizData) {
+
+            document.getElementById('title').textContent = quizData.title;
+            document.getElementById('difficulty').textContent = quizData.difficulty;
+            document.getElementById('language').textContent = quizData.languageName;
+            document.getElementById('description').textContent = quizData.description || '';
+            const difficulty = document.getElementById('difficulty');
+
+            switch (quizData.difficulty) {
+                case 'Beginner':
+                    difficulty.style.backgroundColor = 'var(--success)';
+                    break;
+                case 'Intermediate':
+                    difficulty.style.backgroundColor ='var(--warning)';
+                    break;
+                case 'Hard':
+                    difficulty.style.backgroundColor = 'var(--danger)';
+                    break;
+            }
+        }
+
+        function renderQuestions(questions) {
+            const container = document.getElementById('questionsContainer');
+
+            for (let i = 0; i < questions.length; i++) {
+
+                const question = questions[i];
+                const card = buildQuestionCard(question, i);
+
+                container.appendChild(card);
+            }
+        }
+
+        function buildQuestionCard(question, index) {
+
+            const template = document.getElementById('questionCardTemplate');
+            const node = template.content.cloneNode(true);
+            const card = node.querySelector('div');
+
+            card.querySelector('.question-number').textContent = 'Question ' + (index + 1);
+            const body = card.querySelector('.question-body');
+
+            switch (question.type) {
+                case 'text':
+                    body.appendChild(buildTextQuestion(question));
+                    break;
+                case 'image':
+                    body.appendChild(buildImageQuestion(question));
+                    break;
+                case 'audio':
+                    body.appendChild(buildAudioQuestion(question));
+                    break;
+            }
+
+            body.appendChild(buildChoices(question.choices));
+
+            return card;
+        }
+
+        function buildTextQuestion(question) {
+            
+            const template = document.getElementById('textQuestionTemplate');
+            const node = template.content.cloneNode(true);
+
+            node.querySelector('.question-text').textContent = question.question;
+
+            return node;
+        }
+
+        function buildImageQuestion(question) {
+
+            const template = document.getElementById('imageQuestionTemplate');
+            const node = template.content.cloneNode(true);
+
+            node.querySelector('.question-image').src = question.filePath;
+
+            if (question.caption) {
+                const caption = node.querySelector('.question-caption');
+                caption.textContent = question.caption;
+                caption.classList.remove('hidden');
+            }
+
+            return node;
+        }
+
+        function buildAudioQuestion(question) {
+
+            const template = document.getElementById('audioQuestionTemplate');
+            const node = template.content.cloneNode(true);
+            const audio = node.querySelector('.audio-element');
+
+            audio.src = question.filePath;
+
+            if (question.caption) {
+                const caption = node.querySelector('.audio-caption');
+                caption.textContent = question.caption;
+                caption.classList.remove('hidden');
+            }
+
+            const button = node.querySelector('.audio-play-btn');
+
+            button.addEventListener('click', function () {
+
+                const icon = button.querySelector('i');
+
+                if (audio.paused) {
+                    audio.play();
+                    icon.setAttribute(
+                        'data-lucide',
+                        'pause'
+                    );
+                }
+                else {
+                    audio.pause();
+                    icon.setAttribute(
+                        'data-lucide',
+                        'play'
+                    );
+                }
+
+                lucide.createIcons();
+            });
+
+            audio.addEventListener('ended', function () {
+
+                const icon = button.querySelector('i');
+
+                icon.setAttribute(
+                    'data-lucide',
+                    'play'
+                );
+
+                lucide.createIcons();
+            });
+
+            return node;
+        }
+
+        function buildChoices(choices) {
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'space-y-3';
+
+            for (let i = 0; i < choices.length; i++) {
+
+                const choice = choices[i];
+                const template = document.getElementById('choiceTemplate');
+                const node = template.content.cloneNode(true);
+                const row = node.querySelector('.choice-row');
+                const indicator = node.querySelector('.choice-indicator');
+                const text = node.querySelector('.choice-text');
+
+                text.textContent = choice.text;
+
+                if (choice.correct) {
+
+                    row.classList.add('border-[var(--success)]');
+                    indicator.classList.add('bg-[var(--success)]','text-[var(--bg-dark)]');
+                    indicator.innerHTML = '<i data-lucide="check" width="12" height="12"></i>';
+                    text.classList.add('text-[var(--success)]', 'font-medium');
+
+                } else {
+
+                    row.classList.add('border-[var(--border)]');
+                    indicator.classList.add('border','border-[var(--border)]');
+                    text.classList.add('text-[var(--text)]');
+                }
+
+                wrapper.appendChild(node);
+            }
+
+            return wrapper;
+        }
+
+    })();
 </script>
 
 </asp:Content>

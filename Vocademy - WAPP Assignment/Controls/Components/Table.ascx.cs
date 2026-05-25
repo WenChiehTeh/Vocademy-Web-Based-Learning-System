@@ -36,29 +36,29 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
 
         public string EntityName { get; set; } = "user";
         public string BaseUrl { get; set; } = "users";
-        public string DeleteModalTitle { get; set; }
-        public string DeleteModalBody { get; set; }
-        public string DeleteButtonText { get; set; } = "Delete";
+        public string ModalTitle { get; set; }
+        public string ModalBody { get; set; }
+        public string ModalButtonText { get; set; } = "Delete";
+        public bool ShowCreateButton { get; set; } = true;
         public event EventHandler<int> OnDelete;
         public event EventHandler<TableActionEventArgs> OnAction;
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(DeleteModalTitle))
+            if (string.IsNullOrEmpty(ModalTitle))
             {
-                DeleteModalTitle = $"Delete this {EntityName}?";
+                ModalTitle = $"Delete this {EntityName}?";
             }
 
-            if (string.IsNullOrEmpty(DeleteModalBody))
+            if (string.IsNullOrEmpty(ModalBody))
             {
-                DeleteModalBody = $"Are you sure you want to delete this {EntityName}? This action cannot be undone.";
+                ModalBody = $"Are you sure you want to delete this {EntityName}? This action cannot be undone.";
             }
 
-            DataTableDeleteConfirmBtn.Text = DeleteButtonText;
-
-            DataTableDeleteTitle.InnerText = DeleteModalTitle;
-
-            DataTableDeleteBody.InnerText = DeleteModalBody;
+            DataTableModalConfirmBtn.Text = ModalButtonText;
+            DataTableModalTitleSpan.InnerText = ModalTitle;
+            DataTableModalBodySpan.InnerText = ModalBody;
+            CreateBtn.Visible = ShowCreateButton;
 
             BindGrid();
         }
@@ -67,6 +67,9 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
         {
             if (DataSource == null) return;
 
+            Grid.Columns.Clear();
+            Grid.RowDeleting += (s, e) => { };
+
             Grid.Columns.Clear(); // VERY IMPORTANT
 
             Dictionary<string, int> columnWidths = new Dictionary<string, int>
@@ -74,7 +77,8 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
                 { "ID", 80 },
                 { "Name", 200 },
                 { "Email", 250 },
-                { "Price", 120 }
+                { "Price", 120 },
+                { "CreatedAt", 200 }
             };
 
             // Generate data columns FIRST
@@ -167,11 +171,10 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
             }
         }
 
-        protected void DataTableConfirmDeleteClick(object sender, EventArgs e)
+        protected void DataTableConfirmClick(object sender, EventArgs e)
         {
-            int id = Convert.ToInt32(DataTableDeleteId.Value);
-
-            string action = DataTableActionName.Value;
+            int id = Convert.ToInt32(DataTableModalId.Value);
+            string action = DataTableModalAction.Value;
 
             if (action == "Delete")
             {
@@ -191,7 +194,7 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
                 this,
                 GetType(),
                 "closeModal",
-                "closeDataTableDeleteModal();",
+                "closeDataTableModal();",
                 true
             );
 
@@ -296,21 +299,14 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
                 {
                     button.CommandName = action.Name;
                     button.CausesValidation = false;
-
                     button.Attributes["data-id"] = id.ToString();
                     button.Attributes["data-entity"] = _entityName;
                     button.Attributes["data-action"] = action.Name;
-
-                    button.Attributes["data-title"] =
-                        action.ModalTitle;
-
-                    button.Attributes["data-body"] =
-                        action.ModalBody;
-
-                    button.Attributes["data-button-text"] =
-                        action.ModalButtonText;
-
-                    button.OnClientClick = "openDataTableDeleteModal(this); return false;";
+                    button.Attributes["data-title"] = action.ModalTitle;
+                    button.Attributes["data-body"] = action.ModalBody;
+                    button.Attributes["data-button-text"] = action.ModalButtonText;
+                    button.Attributes["data-button-css"] = action.ModalButtonCssClass;
+                    button.OnClientClick = "openDataTableModal(this); return false;";
                 }
             };
             return btn;
@@ -319,12 +315,13 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
         private string GetIcon(TableAction action)
         {
             return $@"
-        <i 
-            data-lucide='{action.Icon}' 
-            class='{action.ColorClass}' 
-            width='22' 
-            height='22'>
-        </i>";
+                <i 
+                    data-lucide='{action.Icon}' 
+                    class='{action.ColorClass}' 
+                    width='22' 
+                    height='22'>
+                </i>
+                                 ";
         }
     }
 
@@ -339,6 +336,7 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
         public string ModalTitle { get; set; }
         public string ModalBody { get; set; }
         public string ModalButtonText { get; set; }
+        public string ModalButtonCssClass { get; set; }
     }
 
     public class TableActionEventArgs : EventArgs
