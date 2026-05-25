@@ -87,9 +87,13 @@
     <Content Include="App_Data\Database1_log.ldf">
       <DependentUpon>Database1.mdf</DependentUpon>
     </Content>
+    <Content Include="Content\scripts\AudioInput.js" />
+    <Content Include="Content\scripts\ImageInput.js" />
     <Content Include="Content\site.css" />
+    <Content Include="Controls\Components\AudioInput.ascx" />
+    <Content Include="Controls\Components\AudioInput.html" />
     <Content Include="Controls\Components\Badge.ascx" />
-    <Content Include="Controls\Components\HtmlPage1.html" />
+    <Content Include="Controls\Components\ImageInput.html" />
     <Content Include="Controls\Components\Select.ascx" />
     <Content Include="Controls\Components\Table.ascx" />
     <Content Include="Controls\Layout\Footer.ascx" />
@@ -106,7 +110,11 @@
     <Content Include="Pages\Languages\Update.aspx" />
     <Content Include="Pages\Languages\View.aspx" />
     <Content Include="Pages\Languages\ViewAll.aspx" />
+    <Content Include="Pages\Quizzes\Approved.aspx" />
     <Content Include="Pages\Quizzes\Create.aspx" />
+    <Content Include="Pages\Quizzes\Pending.aspx" />
+    <Content Include="Pages\Quizzes\Rejected.aspx" />
+    <Content Include="Pages\Quizzes\Update.aspx" />
     <Content Include="Pages\Quizzes\View.aspx" />
     <Content Include="Pages\Users\Create.aspx" />
     <Content Include="Pages\Users\Update.aspx" />
@@ -115,6 +123,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controls\Components\AudioInput.ascx.cs">
+      <DependentUpon>AudioInput.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\Components\AudioInput.ascx.designer.cs">
+      <DependentUpon>AudioInput.ascx</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Components\Badge.ascx.cs">
       <DependentUpon>Badge.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -248,12 +263,40 @@
     <Compile Include="Pages\Languages\ViewAll.aspx.designer.cs">
       <DependentUpon>ViewAll.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Quizzes\Approved.aspx.cs">
+      <DependentUpon>Approved.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Approved.aspx.designer.cs">
+      <DependentUpon>Approved.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Quizzes\Create.aspx.cs">
       <DependentUpon>Create.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\Quizzes\Create.aspx.designer.cs">
       <DependentUpon>Create.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Pending.aspx.cs">
+      <DependentUpon>Pending.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Pending.aspx.designer.cs">
+      <DependentUpon>Pending.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Rejected.aspx.cs">
+      <DependentUpon>Rejected.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Rejected.aspx.designer.cs">
+      <DependentUpon>Rejected.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Update.aspx.cs">
+      <DependentUpon>Update.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Update.aspx.designer.cs">
+      <DependentUpon>Update.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Quizzes\View.aspx.cs">
       <DependentUpon>View.aspx</DependentUpon>

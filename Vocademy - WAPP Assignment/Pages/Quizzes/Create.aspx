@@ -9,11 +9,10 @@
 
 <div class="max-w-3xl mx-auto py-10 px-4 space-y-8">
 
-    <%-- ── Page header ── --%>
     <div
         class="
             p-6 space-y-1
-            bg-[var(--bg-light)]
+            bg-gradient
             border-[var(--border-card)] border-t border-t-[var(--highlight)]
             rounded-[var(--radius)] box-shadow
         "
@@ -22,47 +21,38 @@
         <p class="text-sm text-[var(--text-muted)]">Fill in the your questions and answers below to create your quiz.</p>
     </div>
 
-    <%-- ── Server message ── --%>
+    <%-- hidden error msg --%>
     <div id="pageErrorBanner" class="hidden items-center gap-2 px-4 py-3 rounded-[var(--square)] text-sm text-[var(--bg-light)] font-semibold bg-[var(--danger)]">
         <i data-lucide="alert-circle" width="15" height="15" class="shrink-0"></i>
         <span id="pageErrorText"></span>
     </div>
 
-    <%-- ── Quiz meta ── --%>
     <div
         class="
-            p-6 space-y-4
+            space-y-4
             bg-gradient
             border-[var(--border-card)] border-t border-t-[var(--highlight)]
-            rounded-[var(--radius)] box-shadow
+            rounded-[var(--radius)] box-shadow overflow-hidden
         "
     >
-
-        <h2 class="text-md font-semibold text-[var(--text-muted)] uppercase tracking-widest">Quiz Details</h2>
-
-        <div class="space-y-1">
-            <label class="text-sm font-medium text-[var(--text)]">Title <span class="text-[var(--danger)]">*</span></label>
-            <asp:TextBox
-                runat="server"
-                ID="QuizTitle"
-                MaxLength="120"
-                placeholder="Basic Japanese"
-                CssClass="
-                    w-full 
-                    px-3 py-2 
-                    rounded-[var(--square)] border border-[var(--border)] 
-                    bg-[var(--bg-light)] text-[var(--text)] text-sm 
-                    input-field transition
-                " 
-            />
+        <div 
+            class="
+                px-5 py-3
+                bg-[var(--primary)]
+                box-shadow
+            "
+        >
+            <h2 class="text-md font-semibold text-[var(--bg-light)] uppercase tracking-widest">Quiz Details</h2>
         </div>
 
-        <div class="flex flex-row gap-3">
-            <div class="flex-1 space-y-1">
-                <label class="text-sm font-medium text-[var(--text)]">Language<span class="text-[var(--danger)]">*</span></label>
-                <Component:Select
+        <div class="px-6 pb-6 space-y-2">
+            <div class="space-y-1">
+                <label class="text-sm font-medium text-[var(--text)]">Title <span class="text-[var(--danger)]">*</span></label>
+                <asp:TextBox
                     runat="server"
-                    ID="LanguageInput"
+                    ID="QuizTitle"
+                    MaxLength="120"
+                    placeholder="Basic Japanese"
                     CssClass="
                         w-full 
                         px-3 py-2 
@@ -73,46 +63,62 @@
                 />
             </div>
 
-            <div class="flex-1 space-y-1">
-                <label class="text-sm font-medium text-[var(--text)]">Difficulty<span class="text-[var(--danger)]">*</span></label>
-                <Component:Select
+            <div class="flex flex-row gap-3">
+                <div class="flex-1 space-y-1">
+                    <label class="text-sm font-medium text-[var(--text)]">Language<span class="text-[var(--danger)]">*</span></label>
+                    <Component:Select
+                        runat="server"
+                        ID="LanguageInput"
+                        CssClass="
+                            w-full 
+                            px-3 py-2 
+                            rounded-[var(--square)] border border-[var(--border)] 
+                            bg-[var(--bg-light)] text-[var(--text)] text-sm 
+                            input-field transition
+                        " 
+                    />
+                </div>
+
+                <div class="flex-1 space-y-1">
+                    <label class="text-sm font-medium text-[var(--text)]">Difficulty<span class="text-[var(--danger)]">*</span></label>
+                    <Component:Select
+                        runat="server"
+                        ID="DifficultyInput"
+                        CssClass="
+                            w-full 
+                            px-3 py-2 
+                            rounded-[var(--square)] border border-[var(--border)] 
+                            bg-[var(--bg-light)] text-[var(--text)] text-sm 
+                            input-field transition
+                        " 
+                    />
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-sm font-medium text-[var(--text)]">Description</label>
+                <asp:TextBox
                     runat="server"
-                    ID="DifficultyInput"
+                    ID="QuizDescription"
+                    TextMode="MultiLine"
+                    Rows="3"
+                    placeholder="Test your understanding of common Japanese greetings used in daily conversations."
                     CssClass="
                         w-full 
                         px-3 py-2 
                         rounded-[var(--square)] border border-[var(--border)] 
                         bg-[var(--bg-light)] text-[var(--text)] text-sm 
-                        input-field transition
+                        input-field transition resize-none
                     " 
                 />
             </div>
-        </div>
-
-        <div class="space-y-1">
-            <label class="text-sm font-medium text-[var(--text)]">Description</label>
-            <asp:TextBox
-                runat="server"
-                ID="QuizDescription"
-                TextMode="MultiLine"
-                Rows="3"
-                placeholder="Test your understanding of common Japanese greetings used in daily conversations."
-                CssClass="
-                    w-full 
-                    px-3 py-2 
-                    rounded-[var(--square)] border border-[var(--border)] 
-                    bg-[var(--bg-light)] text-[var(--text)] text-sm 
-                    input-field transition resize-none
-                " 
-            />
         </div>
 
     </div>
 
-    <%-- ── Questions list ── --%>
+    <%-- question container --%>
     <div id="questionsList" class="space-y-4"></div>
 
-    <%-- ── Add question button ── --%>
     <button
         type="button"
         onclick="addQuestion()"
@@ -128,7 +134,6 @@
         Add Question
     </button>
 
-    <%-- ── Submit ── --%>
     <div class="flex justify-end gap-3 pt-2">
         <asp:LinkButton
             runat="server"
@@ -139,15 +144,10 @@
                 w-full
                 py-3
                 inline-flex items-center justify-center gap-2
-
                 bg-[var(--primary)] hover:bg-[var(--secondary)]
-
                 font-semibold text-sm text-[var(--bg-light)]
-
                 shadow-l rounded-[var(--radius)]
-
                 border-0 border-t-1 border-t-[var(--highlight)]
-
                 cursor-pointer transition
             "
         >
@@ -163,7 +163,7 @@
 
 </div>
 
-<%-- Question card template --%>
+<%-- question card template --%>
 <template id="questionTemplate">
     <div
         data-index=""
@@ -175,39 +175,32 @@
         "
     >
 
-        <%-- Card header --%>
         <div 
             class="
                 flex justify-between items-center 
                 px-5 py-3 
-                bg-[var(--bg-light)]
+                bg-[var(--primary)]
                 box-shadow
             "
         >
-            <span 
-                class="
-                    question-label
-                    text-xs font-semibold text-[var(--text-muted)] uppercase tracking-widest 
-                "
-            >
-                Question 1
-            </span>
+            <div class="flex flex-row gap-2">
+                <i data-lucide="circle-help" width="15" height="15" class="text-[var(--bg-light)]"></i>
+                <span class="question-label text-xs font-semibold text-[var(--bg-light)] uppercase tracking-widest">Question 1</span>
+            </div>
             <div class="flex items-center gap-2">
 
-                <%-- Type switcher --%>
                 <div class="flex rounded-lg overflow-hidden border border-[var(--border)] text-xs font-medium depth-shadow">
                     <button type="button" data-type="text"
-                        class="px-3 py-1 type-btn active-type transition"
+                        class="px-3 py-1 type-btn active-type text-[var(--bg-light)] transition"
                         onclick="switchType(this, 'text')">Text</button>
                     <button type="button" data-type="image"
-                        class="px-3 py-1 type-btn transition border-l border-[var(--border)]"
+                        class="px-3 py-1 type-btn text-[var(--bg-light)] transition border-l border-[var(--border)]"
                         onclick="switchType(this, 'image')">Image</button>
                     <button type="button" data-type="audio"
-                        class="px-3 py-1 type-btn transition border-l border-[var(--border)]"
+                        class="px-3 py-1 type-btn text-[var(--bg-light)] transition border-l border-[var(--border)]"
                         onclick="switchType(this, 'audio')">Audio</button>
                 </div>
 
-                <%-- Remove question --%>
                 <button 
                     type="button"
                     onclick="removeQuestion(this)"
@@ -226,16 +219,14 @@
             </div>
         </div>
 
-        <%-- Card body --%>
         <div class="p-5 space-y-4">
 
-            <%-- Inline error banner — hidden until JS shows it --%>
+            <%-- error msg --%>
             <div class="question-error hidden items-center gap-2 px-4 py-3 rounded-[var(--square)] text-sm text-[var(--bg-light)] font-semibold bg-[var(--danger)]">
                 <i data-lucide="alert-circle" width="15" height="15" class="shrink-0"></i>
                 <span class="question-error-text"></span>
             </div>
 
-            <%-- TEXT input --%>
             <div class="type-panel" data-panel="text">
                 <label class="text-sm font-medium text-[var(--text)] mb-1 block">Question Text <span class="text-[var(--danger)]">*</span></label>
                 <textarea
@@ -244,21 +235,19 @@
                     class="question-text w-full px-3 py-2 rounded-[var(--square)] border border-[var(--border)] bg-[var(--bg-light)] text-[var(--text)] text-sm focus:outline-none focus:border-[var(--primary)] input-field transition resize-none"></textarea>
             </div>
 
-            <%-- IMAGE input --%>
             <div class="type-panel hidden" data-panel="image">
                 <div class="image-uploader-wrap"></div>
                 <input type="text" placeholder="Caption (optional)"
                     class="image-caption mt-3 w-full px-3 py-2 rounded-[var(--square)] border border-[var(--border)] bg-[var(--bg-light)] text-[var(--text)] text-sm focus:outline-none focus:border-[var(--primary)] input-field transition" />
             </div>
 
-            <%-- AUDIO input --%>
             <div class="type-panel hidden" data-panel="audio">
                 <div class="audio-uploader-wrap"></div>
                 <input type="text" placeholder="Caption (optional)"
                     class="audio-caption mt-3 w-full px-3 py-2 rounded-[var(--square)] border border-[var(--border)] bg-[var(--bg-light)] text-[var(--text)] text-sm focus:outline-none focus:border-[var(--primary)] input-field transition" />
             </div>
 
-            <%-- Choices --%>
+            <%-- choice container --%>
             <div class="space-y-4">
                 <label class="text-sm font-medium text-[var(--text)] block">Answer Choices <span class="text-[var(--danger)]">*</span></label>
                 <div class="choices-list space-y-2"></div>
@@ -282,19 +271,18 @@
     </div>
 </template>
 
-    <div id="templateStorage" class="hidden"></div>
+<div id="templateStorage" class="hidden"></div>
 
-<%-- ── Choice row template ── --%>
+<%-- choice template --%>
 <template id="choiceTemplate">
     <div class="choice-row flex items-center gap-2">
-        <%-- Radio button to choose correct answer --%>
         <input 
             type="radio"
             name="correct-placeholder"
             class="correct-radio shrink-0 accent-[var(--primary)] w-4 h-4 cursor-pointer"
             title="Mark as correct answer" 
         />
-        <%-- Actual choice text --%>
+
         <input
             type="text"
             placeholder="Option..."
@@ -309,6 +297,7 @@
                 input-field transition
             "
         />
+
         <button 
             type="button"
             onclick="removeChoice(this)"
@@ -328,8 +317,8 @@
 
 <style>
     .active-type {
-        background: var(--primary);
-        color: var(--bg-dark);
+        background: var(--secondary);
+        color: var(--bg-light);
     }
     .type-btn:not(.active-type):hover {
         background: var(--bg-light);
@@ -342,134 +331,41 @@
     }
 </style>
 
+<script src="/Content/scripts/ImageInput.js"></script>
+<script src="/Content/scripts/AudioInput.js"></script>
+
 <script>
 (function () {
 
     var questionCount = 0;
 
-    // ── Inline mini image uploader ────────────────────────────────────
     async function loadComponentTemplates() {
+        const imageHtml = await fetch('/controls/components/ImageInput.html').then(response => response.text());
+        const audioHtml = await fetch('/controls/components/AudioInput.html').then(response => response.text());
 
-        const html = await fetch('/controls/components/htmlpage1.html')
-            .then(r => r.text());
-
-        document.getElementById('templateStorage')
-            .innerHTML = html;
+        document.getElementById('templateStorage').innerHTML = imageHtml + audioHtml;
     }
 
-    function buildImageUploader(wrap, idx) {
+    function buildImageUploader(wrap, index) {
+        const imageUploader = document.getElementById('imageUploaderTemplate');
+        wrap.innerHTML = imageUploader.innerHTML.replaceAll('__IDX__', index);
+        initializeImageUploader(index);
+    }
 
-        var template =
-            document.getElementById('imageUploaderTemplate');
+    function buildAudioUploader(wrap, index) {
+        const audioUploader = document.getElementById('audioUploaderTemplate');
+        wrap.innerHTML = audioUploader.innerHTML.replaceAll('__IDX__', index);
+        initializeAudioUploader(index);
+    }
 
-        wrap.innerHTML =
-            template.innerHTML.replaceAll('__IDX__', idx);
-
-        if (window.lucide) {
-            lucide.createIcons();
+    function renumberQuestions() {
+        const questions = document.querySelectorAll('.question-card');
+        for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            card.querySelector('.question-label').textContent ='Question ' + (i + 1);
         }
     }
 
-
-    // ── Inline mini audio uploader ────────────────────────────────────
-    function buildAudioUploader(wrap, idx) {
-        var uid = 'audUp_' + idx;
-        wrap.innerHTML = [
-            '<input type="file" name="fileAud_' + idx + '" id="fileAud_' + idx + '" accept="audio/mpeg,audio/wav,audio/ogg,audio/aac,audio/flac" class="hidden" />',
-
-            '<div onclick="document.getElementById(\'fileAud_' + idx + '\').click()"',
-            '     class="relative w-full rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--bg-light)] flex flex-col items-center justify-center gap-2 py-6 cursor-pointer group hover:border-[var(--primary)] transition">',
-            '  <div id="audIdle_' + idx + '" class="flex flex-col items-center gap-1 text-[var(--text-muted)] select-none pointer-events-none">',
-            '    <i data-lucide="music" width="34" height="34" class="opacity-40"></i>',
-            '    <p class="text-xs">Click to upload audio</p>',
-            '  </div>',
-            '  <div id="audChosen_' + idx + '" class="hidden flex-col items-center gap-1 pointer-events-none">',
-            '    <i data-lucide="file-audio" width="30" height="30" class="text-[var(--primary)]"></i>',
-            '    <p id="audName_' + idx + '" class="text-xs font-medium text-[var(--text)] max-w-[200px] truncate"></p>',
-            '  </div>',
-            '  <div id="audOverlay_' + idx + '" class="hidden absolute inset-0 rounded-xl bg-black/40 items-center justify-center gap-1 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition pointer-events-none">',
-            '    <i data-lucide="pencil" width="14" height="14"></i><span>Change</span>',
-            '  </div>',
-            '</div>',
-
-            // Simple audio player (shown after file chosen)
-            '<div id="audPlayer_' + idx + '" class="hidden items-center justify-between gap-3 mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg-light)] px-4 py-3">',
-            '  <div class="flex items-center gap-3 min-w-0">',
-            '    <div class="w-9 h-9 rounded-full bg-[var(--primary)] flex items-center justify-center shrink-0">',
-            '      <button type="button" id="audPlayBtn_' + idx + '" onclick="toggleAudPlay(' + idx + ')" class="flex items-center justify-center text-[var(--bg-dark)]">',
-            '        <i data-lucide="play" id="audPlayIcon_' + idx + '" width="16" height="16"></i>',
-            '      </button>',
-            '    </div>',
-            '    <div class="min-w-0">',
-            '      <p id="audPlayerName_' + idx + '" class="text-sm font-medium text-[var(--text)] truncate max-w-[220px]"></p>',
-            '      <p class="text-xs text-[var(--text-muted)]">Audio file</p>',
-            '    </div>',
-            '  </div>',
-            '</div>',
-            '<audio id="audEl_' + idx + '" class="hidden" preload="metadata"></audio>'
-        ].join('');
-
-        // Wire up file input after DOM insertion
-        setTimeout(function () {
-            var input = document.getElementById('fileAud_' + idx);
-            if (!input) return;
-            input.addEventListener('change', function () {
-                var file = this.files[0];
-                if (!file) return;
-                var allowedTypes = ['audio/mpeg','audio/mp3','audio/wav','audio/x-wav','audio/ogg','audio/aac','audio/x-aac','audio/mp4','audio/flac','audio/x-flac'];
-                var allowedExts  = ['mp3','wav','ogg','aac','flac','m4a'];
-                var ext = file.name.split('.').pop().toLowerCase();
-                if (allowedTypes.indexOf(file.type) < 0 && allowedExts.indexOf(ext) < 0) {
-                    alert('Only MP3, WAV, OGG, AAC and FLAC files are allowed.');
-                    this.value = '';
-                    return;
-                }
-                if (file.size > 10485760) { alert('Max 10 MB'); this.value = ''; return; }
-
-                var i   = idx;
-                var url = URL.createObjectURL(file);
-                var el  = document.getElementById('audEl_' + i);
-                el.src  = url;
-
-                document.getElementById('audIdle_' + i).classList.add('hidden');
-                var cs = document.getElementById('audChosen_' + i);
-                cs.classList.remove('hidden'); cs.classList.add('flex');
-                document.getElementById('audName_' + i).textContent = file.name;
-                var ov = document.getElementById('audOverlay_' + i);
-                ov.classList.remove('hidden'); ov.classList.add('flex');
-
-                document.getElementById('audPlayerName_' + i).textContent = file.name;
-                var pw = document.getElementById('audPlayer_' + i);
-                pw.classList.remove('hidden'); pw.classList.add('flex');
-
-                el.addEventListener('loadedmetadata', function () {
-                    document.getElementById('audDuration_' + i).textContent = fmtTime(el.duration);
-                });
-                el.addEventListener('timeupdate', function () {
-                    if (!el.duration) return;
-                    document.getElementById('audScrub_' + i).value = (el.currentTime / el.duration) * 100;
-                    document.getElementById('audElapsed_' + i).textContent = fmtTime(el.currentTime);
-                });
-                el.addEventListener('ended', function () {
-                    document.getElementById('audPlayIcon_' + i).setAttribute('data-lucide', 'play');
-                    document.getElementById('audScrub_' + i).value = 0;
-                    document.getElementById('audElapsed_' + i).textContent = '0:00';
-                });
-
-            });
-        }, 0);
-    }
-
-    // ── Play toggle (global so inline onclick can reach it) ───────────
-    window.toggleAudPlay = function (i) {
-        var el   = document.getElementById('audEl_' + i);
-        var icon = document.getElementById('audPlayIcon_' + i);
-        if (el.paused) { el.play(); icon.setAttribute('data-lucide', 'pause'); }
-        else           { el.pause(); icon.setAttribute('data-lucide', 'play'); }
-        if (window.lucide) lucide.createIcons();
-    };
-
-    // ── Add question ──────────────────────────────────────────────────
     window.addQuestion = function () {
         questionCount++;
         var index  = questionCount;
@@ -479,8 +375,8 @@
 
         card.dataset.index = index;
         card.querySelector('.question-label').textContent = 'Question ' + index;
-        card.querySelectorAll('.correct-radio').forEach(function (r) {
-            r.name = 'correct_' + index;
+        card.querySelectorAll('.correct-radio').forEach(function (radioBtn) {
+            radioBtn.name = 'correct_' + index;
         });
 
         document.getElementById('questionsList').appendChild(node);
@@ -502,32 +398,22 @@
         }
     };
 
-    // ── Remove question ───────────────────────────────────────────────
     window.removeQuestion = function (button) {
         button.closest('.question-card').remove();
         renumberQuestions();
     };
 
-    function renumberQuestions() {
-        document.querySelectorAll('.question-card').forEach(function (card, index) {
-            card.querySelector('.question-label').textContent = 'Question ' + (index + 1);
-        });
-    }
-
-    // ── Switch question type ──────────────────────────────────────────
     window.switchType = function (button, type) {
         var card = button.closest('.question-card');
 
-        // Update tab styling
         card.querySelectorAll('.type-btn').forEach(function (allButtons) {
             allButtons.classList.remove('active-type');
-            allButtons.classList.add('text-[var(--text-muted)]');
+            allButtons.classList.add('text-[var(--bg-light)]');
         });
 
         button.classList.add('active-type');
-        button.classList.remove('text-[var(--text-muted)]');
+        button.classList.remove('text-[var((--bg-light)]');
 
-        // Show correct panel
         card.querySelectorAll('.type-panel').forEach(function (questionPanel) {
             questionPanel.classList.add('hidden');
         });
@@ -538,20 +424,13 @@
         clearCardError(card);
     };
 
-    // ── Add choice ────────────────────────────────────────────────────
-    window.addChoice = function (btn) {
-        addChoiceToCard(btn.closest('.question-card'));
-    };
-
     function addChoiceToCard(card) {
         var template = document.getElementById('choiceTemplate');
         var node = template.content.cloneNode(true);
-        var row  = node.querySelector('.choice-row');
-        var index  = card.dataset.index;
+        var row = node.querySelector('.choice-row');
+        var index = card.dataset.index;
 
-        // Give radios the right group name
         row.querySelector('.correct-radio').name = 'correct_' + index;
-
         card.querySelector('.choices-list').appendChild(node);
 
         if (window.lucide) {
@@ -559,7 +438,10 @@
         }
     }
 
-    // ── Remove choice ─────────────────────────────────────────────────
+    window.addChoice = function (btn) {
+        addChoiceToCard(btn.closest('.question-card'));
+    };
+
     window.removeChoice = function (btn) {
         var list = btn.closest('.choices-list');
         if (list.querySelectorAll('.choice-row').length <= 1) {
@@ -569,14 +451,6 @@
         btn.closest('.choice-row').remove();
     };
 
-    // ── Helpers ───────────────────────────────────────────────────────
-    function fmtTime(s) {
-        if (isNaN(s)) return '0:00';
-        var m = Math.floor(s / 60), sec = Math.floor(s % 60);
-        return m + ':' + (sec < 10 ? '0' : '') + sec;
-    }
-
-    // ── Error banner helpers ───────────────────────────────────────────
     function showCardError(card, message) {
         var banner = card.querySelector('.question-error');
         var text = card.querySelector('.question-error-text');
@@ -594,9 +468,8 @@
         banner.classList.remove('flex');
     }
 
-    // ── prepareSubmit — serialize everything into the hidden field ─────
+    // submission
     window.prepareSubmit = function () {
-        // ── Title check ───────────────────────────────────────────────
         var titleInput = document.getElementById('<%= QuizTitle.ClientID %>');
         var titleBanner = document.getElementById('pageErrorBanner');
         var titleText = document.getElementById('pageErrorText');
@@ -682,7 +555,6 @@
             });
         });
 
-        // If any card has an error banner visible, block the submit
         if (firstErrorCard) return false;
 
         console.log(JSON.stringify(questions));
@@ -691,14 +563,11 @@
     };
 
     window.addEventListener('DOMContentLoaded', async function () {
-
         await loadComponentTemplates();
-
         addQuestion();
 
     });
 
-    // Clear card error as soon as user starts editing anything inside it
     document.getElementById('questionsList').addEventListener('input', function (e) {
         var card = e.target.closest('.question-card');
         if (card) clearCardError(card);

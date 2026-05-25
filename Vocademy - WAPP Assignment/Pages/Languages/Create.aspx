@@ -54,7 +54,7 @@
                             <asp:Label ID="nativeError" runat="server" CssClass="block text-[var(--danger)] text-sm font-medium" Visible="false"/>
                         </div>
 
-                        <div class="space-y-1.5">
+                        <div class="space-y-1">
                             <label class="block text-[var(--text-muted)] text-xs font-medium uppercase tracking-wide">Status</label>
                             <Component:Select ID="statusInput" runat="server" Placeholder="Select Status"/>
                             <asp:Label ID="statusError" runat="server" CssClass="block text-[var(--danger)] text-sm font-medium" Visible="false"/>

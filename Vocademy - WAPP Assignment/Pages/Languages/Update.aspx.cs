@@ -26,7 +26,6 @@ namespace Vocademy___WAPP_Assignment.Pages.Languages
             if (!IsPostBack)
             {
                 loadStatusOptions();
-
                 loadLanguage();
             }
         }

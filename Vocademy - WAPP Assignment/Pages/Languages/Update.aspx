@@ -27,10 +27,10 @@
         <div class="xl:col-span-2">
             <div class="bg-[var(--bg)] rounded-[var(--radius)] box-shadow overflow-hidden">
 
-                <div class="p-6 bg-[var(--bg-light)] box-shadow">
+                <div class="px-6 py-4 bg-[var(--bg-light)] box-shadow">
 
-                    <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)]">Create Language</h1>
-                    <p class="text-sm text-[var(--text-muted)] mt-1">Creating a language</p>
+                    <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)]">Update Language</h1>
+                    <p class="text-sm text-[var(--text-muted)] mt-1">Updating a language</p>
 
                 </div>
 
@@ -56,7 +56,7 @@
                             <asp:Label ID="nativeError" runat="server" CssClass="block text-[var(--danger)] text-sm font-medium" Visible="false"/>
                         </div>
 
-                        <div class="space-y-1.5">
+                        <div class="space-y-1">
                             <label class="block text-[var(--text-muted)] text-xs font-medium uppercase tracking-wide">Status</label>
                             <Component:Select ID="statusInput" runat="server" Placeholder="Select Status"/>
                             <asp:Label ID="statusError" runat="server" CssClass="block text-[var(--danger)] text-sm font-medium" Visible="false"/>
@@ -119,9 +119,9 @@
         <div class="space-y-6">
             <div class="bg-gradient rounded-[var(--radius)] box-shadow overflow-hidden">
 
-                <div class="flex items-center gap-2 px-5 py-3 mb-4 bg-[var(--bg-light)] box-shadow">
-                    <i data-lucide="languages" width="18" height="18"></i>
-                    <h2 class="text-sm font-semibold text-[var(--text)]">Language Guidelines</h2>
+                <div class="flex items-center gap-2 px-5 py-3 mb-4 bg-[var(--primary)] box-shadow">
+                    <i data-lucide="languages" class="text-[var(--bg-light)]" width="18" height="18"></i>
+                    <h2 class="text-sm font-semibold text-[var(--bg-light)]">Language Guidelines</h2>
                 </div>
 
                 <div class="m-5 space-y-4 text-sm text-[var(--text-muted)]">

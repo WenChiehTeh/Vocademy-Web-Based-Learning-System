@@ -15,22 +15,22 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
     {
 
         /// <summary>
-        /// DataTableDeleteId control.
+        /// DataTableModalId control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField DataTableDeleteId;
+        protected global::System.Web.UI.WebControls.HiddenField DataTableModalId;
 
         /// <summary>
-        /// DataTableActionName control.
+        /// DataTableModalAction control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField DataTableActionName;
+        protected global::System.Web.UI.WebControls.HiddenField DataTableModalAction;
 
         /// <summary>
         /// DataTableModalTitle control.
@@ -60,40 +60,40 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
         protected global::System.Web.UI.WebControls.HiddenField DataTableModalButtonText;
 
         /// <summary>
-        /// DataTableDeleteTitle control.
+        /// DataTableModalTitleSpan control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl DataTableDeleteTitle;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl DataTableModalTitleSpan;
 
         /// <summary>
-        /// DataTableDeleteBody control.
+        /// DataTableModalBodySpan control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl DataTableDeleteBody;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl DataTableModalBodySpan;
 
         /// <summary>
-        /// DataTableDeleteCancelBtn control.
+        /// DataTableModalCancelBtn control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button DataTableDeleteCancelBtn;
+        protected global::System.Web.UI.WebControls.Button DataTableModalCancelBtn;
 
         /// <summary>
-        /// DataTableDeleteConfirmBtn control.
+        /// DataTableModalConfirmBtn control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button DataTableDeleteConfirmBtn;
+        protected global::System.Web.UI.WebControls.Button DataTableModalConfirmBtn;
 
         /// <summary>
         /// SearchBox control.
