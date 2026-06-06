@@ -11,13 +11,13 @@ using Vocademy___WAPP_Assignment.Controls.Components;
 
 namespace Vocademy___WAPP_Assignment.Pages.Quizzes
 {
-    public partial class Approved : System.Web.UI.Page
+    public partial class Pending : System.Web.UI.Page
     {
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
             quizTable.ShowCreateButton = false;
-            quizTable.BaseUrl = "Quizzes";
+            quizTable.BaseUrl = "ManageQuizzes";
             quizTable.EntityName = "Quizzes";
             quizTable.OnAction += handleQuizAction;
 
@@ -28,6 +28,24 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                     Name = "View",
                     Icon = "eye",
                     ColorClass = "text-[var(--info)]"
+                },
+
+                new TableAction
+                {
+                    Name = "Approve",
+                    Icon = "check",
+                    ColorClass = "text-[var(--success)]",
+                    UseModal = true,
+                    ModalTitle = "Approve this quiz?",
+                    ModalBody = "Are you sure you want to approve this quiz? Users will be able to publicly take this quiz.",
+                    ModalButtonText = "Approve",
+                    ModalButtonCssClass = @"
+                        px-4 py-1.5
+                        text-[var(--bg-dark)] font-semibold 
+                        bg-[var(--success)] hover:bg-[var(--success-hover)]
+                        transition
+                        rounded-[var(--square)] button-shadow transition cursor-pointer
+                    ",
                 },
 
                 new TableAction
@@ -75,7 +93,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                     ON Quizzes.LanguageId = Languages.LanguageId
                     JOIN Users
                     ON Quizzes.CreatedBy = Users.UserId
-                    WHERE Quizzes.IsApproved = 1
+                    WHERE Quizzes.IsApproved IS NULL
                     ORDER BY Quizzes.CreatedAt DESC
                 ";
 
@@ -89,12 +107,35 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
             }
 
             quizTable.DataSource = quizData;
-            quizTable.BaseUrl = "Quizzes";
+            quizTable.BaseUrl = "ManageQuizzes";
             quizTable.EntityName = "Quizze";
             quizTable.BindGrid();
         }
 
-        private void handleQuizAction(object sender, TableActionEventArgs tableEvent)
+        private void approveQuiz(int quizId)
+        {
+            using (SqlConnection connection =new SqlConnection(DATABASE_KEY))
+            {
+                string query = @"
+                    UPDATE Quizzes
+                    SET
+                        IsApproved = 1,
+                        UpdatedAt = GETDATE()
+                    WHERE QuizId = @QuizId
+                ";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@QuizId", quizId);
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+
+            getQuizzes();
+        }
+
+        private void rejectQuiz(int quizId)
         {
             using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
             {
@@ -108,13 +149,27 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@QuizId", tableEvent.Id);
+                    command.Parameters.AddWithValue("@QuizId", quizId);
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
 
             getQuizzes();
+        }
+
+        private void handleQuizAction(object sender, TableActionEventArgs tableEvent)
+        {
+            switch (tableEvent.Action)
+            {
+                case "Approve":
+                    approveQuiz(tableEvent.Id);
+                    break;
+
+                case "Reject":
+                    rejectQuiz(tableEvent.Id);
+                    break;
+            }
         }
     }
 }

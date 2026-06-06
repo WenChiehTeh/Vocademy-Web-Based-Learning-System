@@ -98,6 +98,10 @@ body {
     background: var(--gradient);
 }
 
+.gradient-hover:hover {
+    background: var(--gradient-hover);
+}
+
 .shadow-l {
     box-shadow: var(--shadow-l);
 }

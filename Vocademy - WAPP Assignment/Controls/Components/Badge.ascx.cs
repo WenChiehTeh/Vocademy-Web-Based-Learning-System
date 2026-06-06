@@ -15,32 +15,62 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
             set => BadgeEl.InnerText = value;
         }
 
-        public string Variant { get; set; } = "primary";
-
-        protected void Page_Load(object sender, EventArgs e)
+        public string Variant
         {
+            get => ViewState["Variant"]?.ToString()
+                ?? "primary";
+
+            set => ViewState["Variant"] = value;
+        }
+
+        protected override void OnPreRender(
+            EventArgs e)
+        {
+            base.OnPreRender(e);
+
+            string classes =
+                "px-2 py-1 text-sm rounded-[var(--square)]";
+
             switch (Variant)
             {
                 case "success":
-                    BadgeEl.Attributes["class"] += " bg-[var(--success)] text-[var(--bg-dark)]";
+
+                    classes +=
+                        " bg-[var(--success)] text-[var(--bg-dark)]";
+
                     break;
 
                 case "info":
-                    BadgeEl.Attributes["class"] += " bg-[var(--info)] text-[var(--bg-dark)]";
+
+                    classes +=
+                        " bg-[var(--info)] text-[var(--bg-dark)]";
+
                     break;
 
                 case "warning":
-                    BadgeEl.Attributes["class"] += " bg-[var(--warning)] text-[var(--bg-dark)]";
+
+                    classes +=
+                        " bg-[var(--warning)] text-[var(--bg-dark)]";
+
                     break;
 
                 case "danger":
-                    BadgeEl.Attributes["class"] += " bg-[var(--danger)] text-[var(--bg-dark)]";
+
+                    classes +=
+                        " bg-[var(--danger)] text-[var(--bg-dark)]";
+
                     break;
 
                 default:
-                    BadgeEl.Attributes["class"] += " bg-[var(--primary)] text-[var(--bg-dark)]";
+
+                    classes +=
+                        " bg-[var(--primary)] text-[var(--bg-dark)]";
+
                     break;
             }
+
+            BadgeEl.Attributes["class"] =
+                classes;
         }
     }
 }

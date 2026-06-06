@@ -80,7 +80,7 @@
                             transition
 
                             <%= Request.Path.Contains("User")
-                            ? "bg-[var(--primary)] text-[var(--bg)]"
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
                             : "hover:bg-[var(--bg-light)]" %>
                         "
                     >
@@ -99,7 +99,7 @@
                             transition
 
                             <%= Request.Path.Contains("Admins")
-                            ? "bg-[var(--primary)] text-[var(--bg)]"
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
                             : "hover:bg-[var(--bg)]" %>
                         "
                     >
@@ -145,7 +145,7 @@
                     "
                 >
                     <a
-                        href='<%= ResolveUrl("~/Pages/Quizzes/Pending.aspx") %>'
+                        href='<%= ResolveUrl("~/Pages/ManageQuizzes/Pending.aspx") %>'
                         class="
                             block
                             p-1 pl-2
@@ -155,7 +155,7 @@
                             transition
 
                             <%= Request.Path.Contains("Pending")
-                            ? "bg-[var(--primary)] text-[var(--bg)]"
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
                             : "hover:bg-[var(--bg-light)]" %>
                         "
                     >
@@ -163,7 +163,7 @@
                     </a>
 
                     <a
-                        href='<%= ResolveUrl("~/Pages/Quizzes/Approved.aspx") %>'
+                        href='<%= ResolveUrl("~/Pages/ManageQuizzes/Approved.aspx") %>'
                         class="
                             block
                             p-1 pl-2
@@ -174,7 +174,7 @@
                             transition
 
                             <%= Request.Path.Contains("Approved")
-                            ? "bg-[var(--primary)] text-[var(--bg)]"
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
                             : "hover:bg-[var(--bg)]" %>
                         "
                     >
@@ -182,7 +182,7 @@
                     </a>
 
                     <a
-                        href='<%= ResolveUrl("~/Pages/Quizzes/Rejected.aspx") %>'
+                        href='<%= ResolveUrl("~/Pages/ManageQuizzes/Rejected.aspx") %>'
                         class="
                             block
                             p-1 pl-2
@@ -193,7 +193,7 @@
                             transition
 
                             <%= Request.Path.Contains("Rejected")
-                            ? "bg-[var(--primary)] text-[var(--bg)]"
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
                             : "hover:bg-[var(--bg)]" %>
                         "
                     >

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Create Quiz" Language="C#" MasterPageFile="~/Master/Site-User.Master" AutoEventWireup="true" CodeBehind="Create.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.Create" %>
+﻿<%@ Page Title="Create Quiz" Language="C#" MasterPageFile="~/Master/Site-Educator.Master" AutoEventWireup="true" CodeBehind="Create.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.Create" %>
 
 <%@ Register Src="~/Controls/Components/Select.ascx" TagPrefix="Component" TagName="Select" %>
 
