@@ -93,10 +93,13 @@
     <Content Include="Controls\Components\AudioInput.ascx" />
     <Content Include="Controls\Components\AudioInput.html" />
     <Content Include="Controls\Components\Badge.ascx" />
+    <Content Include="Controls\Components\ButtonTable.ascx" />
+    <Content Include="Controls\Components\CardTable.ascx" />
     <Content Include="Controls\Components\ImageInput.html" />
     <Content Include="Controls\Components\Select.ascx" />
     <Content Include="Controls\Components\Table.ascx" />
     <Content Include="Controls\Layout\Footer.ascx" />
+    <Content Include="Controls\Layout\Header-Educator.ascx" />
     <Content Include="Controls\Layout\Header.ascx" />
     <Content Include="Controls\Layout\Sidebar.ascx" />
     <Content Include="Global.asax" />
@@ -110,12 +113,25 @@
     <Content Include="Pages\Languages\Update.aspx" />
     <Content Include="Pages\Languages\View.aspx" />
     <Content Include="Pages\Languages\ViewAll.aspx" />
-    <Content Include="Pages\Quizzes\Approved.aspx" />
+    <Content Include="Pages\Lessons\Browse.aspx" />
+    <Content Include="Pages\Lessons\Create.aspx" />
+    <Content Include="Pages\Lessons\Update.aspx" />
+    <Content Include="Pages\Lessons\View.aspx" />
+    <Content Include="Pages\Lessons\ViewAll.aspx" />
+    <Content Include="Pages\ManageLessons\Approved.aspx" />
+    <Content Include="Pages\ManageLessons\Pending.aspx" />
+    <Content Include="Pages\ManageLessons\Rejected.aspx" />
+    <Content Include="Pages\ManageLessons\View.aspx" />
+    <Content Include="Pages\ManageQuizzes\Approved.aspx" />
+    <Content Include="Pages\ManageQuizzes\View.aspx" />
+    <Content Include="Pages\Quizzes\Browse.aspx" />
     <Content Include="Pages\Quizzes\Create.aspx" />
-    <Content Include="Pages\Quizzes\Pending.aspx" />
-    <Content Include="Pages\Quizzes\Rejected.aspx" />
+    <Content Include="Pages\ManageQuizzes\Pending.aspx" />
+    <Content Include="Pages\ManageQuizzes\Rejected.aspx" />
+    <Content Include="Pages\Quizzes\TakeQuiz.aspx" />
     <Content Include="Pages\Quizzes\Update.aspx" />
     <Content Include="Pages\Quizzes\View.aspx" />
+    <Content Include="Pages\Quizzes\ViewAll.aspx" />
     <Content Include="Pages\Users\Create.aspx" />
     <Content Include="Pages\Users\Update.aspx" />
     <Content Include="Pages\Users\View.aspx" />
@@ -136,6 +152,20 @@
     </Compile>
     <Compile Include="Controls\Components\Badge.ascx.designer.cs">
       <DependentUpon>Badge.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Components\ButtonTable.ascx.cs">
+      <DependentUpon>ButtonTable.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\Components\ButtonTable.ascx.designer.cs">
+      <DependentUpon>ButtonTable.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Components\CardTable.ascx.cs">
+      <DependentUpon>CardTable.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\Components\CardTable.ascx.designer.cs">
+      <DependentUpon>CardTable.ascx</DependentUpon>
     </Compile>
     <Compile Include="Controls\Components\Select.ascx.cs">
       <DependentUpon>Select.ascx</DependentUpon>
@@ -158,6 +188,13 @@
     <Compile Include="Controls\Layout\Footer.ascx.designer.cs">
       <DependentUpon>Footer.ascx</DependentUpon>
     </Compile>
+    <Compile Include="Controls\Layout\Header-Educator.ascx.cs">
+      <DependentUpon>Header-Educator.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\Layout\Header-Educator.ascx.designer.cs">
+      <DependentUpon>Header-Educator.ascx</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Layout\Header.ascx.cs">
       <DependentUpon>Header.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -173,7 +210,10 @@
       <DependentUpon>Sidebar.ascx</DependentUpon>
     </Compile>
     <Compile Include="DTOs\ChoiceDto.cs" />
+    <Compile Include="DTOs\LessonCardDto.cs" />
+    <Compile Include="DTOs\LessonDto.cs" />
     <Compile Include="DTOs\QuestionDto.cs" />
+    <Compile Include="DTOs\QuizAnswerDto.cs" />
     <Compile Include="DTOs\QuizDto.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -185,6 +225,13 @@
     </Compile>
     <Compile Include="Master\Site-Admin.Master.designer.cs">
       <DependentUpon>Site-Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Master\Site-Educator.Master.cs">
+      <DependentUpon>Site-Educator.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\Site-Educator.Master.designer.cs">
+      <DependentUpon>Site-Educator.Master</DependentUpon>
     </Compile>
     <Compile Include="Master\Site-User.Master.cs">
       <DependentUpon>Site-User.Master</DependentUpon>
@@ -263,12 +310,89 @@
     <Compile Include="Pages\Languages\ViewAll.aspx.designer.cs">
       <DependentUpon>ViewAll.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Quizzes\Approved.aspx.cs">
+    <Compile Include="Pages\Lessons\Browse.aspx.cs">
+      <DependentUpon>Browse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Lessons\Browse.aspx.designer.cs">
+      <DependentUpon>Browse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Lessons\Create.aspx.cs">
+      <DependentUpon>Create.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Lessons\Create.aspx.designer.cs">
+      <DependentUpon>Create.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Lessons\Update.aspx.cs">
+      <DependentUpon>Update.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Lessons\Update.aspx.designer.cs">
+      <DependentUpon>Update.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Lessons\View.aspx.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Lessons\View.aspx.designer.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Lessons\ViewAll.aspx.cs">
+      <DependentUpon>ViewAll.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Lessons\ViewAll.aspx.designer.cs">
+      <DependentUpon>ViewAll.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManageLessons\Approved.aspx.cs">
       <DependentUpon>Approved.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\Quizzes\Approved.aspx.designer.cs">
+    <Compile Include="Pages\ManageLessons\Approved.aspx.designer.cs">
       <DependentUpon>Approved.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManageLessons\Pending.aspx.cs">
+      <DependentUpon>Pending.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\ManageLessons\Pending.aspx.designer.cs">
+      <DependentUpon>Pending.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManageLessons\Rejected.aspx.cs">
+      <DependentUpon>Rejected.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\ManageLessons\Rejected.aspx.designer.cs">
+      <DependentUpon>Rejected.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManageLessons\View.aspx.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\ManageLessons\View.aspx.designer.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManageQuizzes\Approved.aspx.cs">
+      <DependentUpon>Approved.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\ManageQuizzes\Approved.aspx.designer.cs">
+      <DependentUpon>Approved.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManageQuizzes\View.aspx.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\ManageQuizzes\View.aspx.designer.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Browse.aspx.cs">
+      <DependentUpon>Browse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Quizzes\Browse.aspx.designer.cs">
+      <DependentUpon>Browse.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Quizzes\Create.aspx.cs">
       <DependentUpon>Create.aspx</DependentUpon>
@@ -277,19 +401,26 @@
     <Compile Include="Pages\Quizzes\Create.aspx.designer.cs">
       <DependentUpon>Create.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Quizzes\Pending.aspx.cs">
+    <Compile Include="Pages\ManageQuizzes\Pending.aspx.cs">
       <DependentUpon>Pending.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\Quizzes\Pending.aspx.designer.cs">
+    <Compile Include="Pages\ManageQuizzes\Pending.aspx.designer.cs">
       <DependentUpon>Pending.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Quizzes\Rejected.aspx.cs">
+    <Compile Include="Pages\ManageQuizzes\Rejected.aspx.cs">
       <DependentUpon>Rejected.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\Quizzes\Rejected.aspx.designer.cs">
+    <Compile Include="Pages\ManageQuizzes\Rejected.aspx.designer.cs">
       <DependentUpon>Rejected.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Quizzes\TakeQuiz.aspx.cs">
+      <DependentUpon>TakeQuiz.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Quizzes\TakeQuiz.aspx.designer.cs">
+      <DependentUpon>TakeQuiz.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Quizzes\Update.aspx.cs">
       <DependentUpon>Update.aspx</DependentUpon>
@@ -304,6 +435,13 @@
     </Compile>
     <Compile Include="Pages\Quizzes\View.aspx.designer.cs">
       <DependentUpon>View.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Quizzes\ViewAll.aspx.cs">
+      <DependentUpon>ViewAll.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Quizzes\ViewAll.aspx.designer.cs">
+      <DependentUpon>ViewAll.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Users\Create.aspx.cs">
       <DependentUpon>Create.aspx</DependentUpon>
@@ -338,6 +476,7 @@
   <ItemGroup>
     <Content Include="Master\Site-User.Master" />
     <Content Include="Master\Site-Admin.Master" />
+    <Content Include="Master\Site-Educator.Master" />
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

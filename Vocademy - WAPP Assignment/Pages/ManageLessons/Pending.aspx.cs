@@ -9,19 +9,19 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Vocademy___WAPP_Assignment.Controls.Components;
 
-namespace Vocademy___WAPP_Assignment.Pages.Quizzes
+namespace Vocademy___WAPP_Assignment.Pages.ManageLessons
 {
     public partial class Pending : System.Web.UI.Page
     {
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
-            quizTable.ShowCreateButton = false;
-            quizTable.BaseUrl = "Quizzes";
-            quizTable.EntityName = "Quizzes";
-            quizTable.OnAction += handleQuizAction;
+            lessonTable.ShowCreateButton = false;
+            lessonTable.BaseUrl = "ManageLessons";
+            lessonTable.EntityName = "Lessons";
+            lessonTable.OnAction += handleLessonAction;
 
-            quizTable.Actions = new List<TableAction>
+            lessonTable.Actions = new List<TableAction>
             {
                 new TableAction
                 {
@@ -70,104 +70,104 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
 
             if (!IsPostBack)
             {
-                getQuizzes();
+                getLessons();
             }
         }
 
-        private void getQuizzes()
+        private void getLessons()
         {
-            var quizData = new DataTable();
+            var lessonData = new DataTable();
 
             using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
             {
                 string query = @"
                     SELECT
-                        Quizzes.QuizId AS ID,
-                        Quizzes.Title,
+                        Lessons.LessonId AS ID,
+                        Lessons.Title,
                         Users.Username AS CreatedBy,
-                        Quizzes.CreatedAt,
+                        Lessons.CreatedAt,
                         Languages.Name AS Language,
-                        Quizzes.Difficulty
-                    FROM Quizzes
+                        Lessons.Difficulty
+                    FROM Lessons
                     JOIN Languages
-                    ON Quizzes.LanguageId = Languages.LanguageId
+                    ON Lessons.LanguageId = Languages.LanguageId
                     JOIN Users
-                    ON Quizzes.CreatedBy = Users.UserId
-                    WHERE Quizzes.IsApproved IS NULL
-                    ORDER BY Quizzes.CreatedAt DESC
+                    ON Lessons.CreatedBy = Users.UserId
+                    WHERE Lessons.IsApproved IS NULL
+                    ORDER BY Lessons.CreatedAt DESC
                 ";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
-                        adapter.Fill(quizData);
+                        adapter.Fill(lessonData);
                     }
                 }
             }
 
-            quizTable.DataSource = quizData;
-            quizTable.BaseUrl = "Quizzes";
-            quizTable.EntityName = "Quizze";
-            quizTable.BindGrid();
+            lessonTable.DataSource = lessonData;
+            lessonTable.BaseUrl = "ManageLessons";
+            lessonTable.EntityName = "Lessons";
+            lessonTable.BindGrid();
         }
 
-        private void approveQuiz(int quizId)
-        {
-            using (SqlConnection connection =new SqlConnection(DATABASE_KEY))
-            {
-                string query = @"
-                    UPDATE Quizzes
-                    SET
-                        IsApproved = 1,
-                        UpdatedAt = GETDATE()
-                    WHERE QuizId = @QuizId
-                ";
-
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    command.Parameters.AddWithValue("@QuizId", quizId);
-                    connection.Open();
-                    command.ExecuteNonQuery();
-                }
-            }
-
-            getQuizzes();
-        }
-
-        private void rejectQuiz(int quizId)
+        private void approveLesson(int lessonId)
         {
             using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
             {
                 string query = @"
-                    UPDATE Quizzes
+                    UPDATE Lessons
                     SET
-                        IsApproved = 0,
+                        IsApproved = 1,
                         UpdatedAt = GETDATE()
-                    WHERE QuizId = @QuizId
+                    WHERE LessonId = @LessonId
                 ";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@QuizId", quizId);
+                    command.Parameters.AddWithValue("@LessonId", lessonId);
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
 
-            getQuizzes();
+            getLessons();
         }
 
-        private void handleQuizAction(object sender, TableActionEventArgs tableEvent)
+        private void rejectLesson(int lessonId)
+        {
+            using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
+            {
+                string query = @"
+                    UPDATE Lessons
+                    SET
+                        IsApproved = 0,
+                        UpdatedAt = GETDATE()
+                    WHERE LessonId = @LessonId
+                ";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@LessonId", lessonId);
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+
+            getLessons();
+        }
+
+        private void handleLessonAction(object sender, TableActionEventArgs tableEvent)
         {
             switch (tableEvent.Action)
             {
                 case "Approve":
-                    approveQuiz(tableEvent.Id);
+                    approveLesson(tableEvent.Id);
                     break;
 
                 case "Reject":
-                    rejectQuiz(tableEvent.Id);
+                    rejectLesson(tableEvent.Id);
                     break;
             }
         }

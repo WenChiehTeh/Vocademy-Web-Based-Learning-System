@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Update Quiz" Language="C#" MasterPageFile="~/Master/Site-User.Master" AutoEventWireup="true" CodeBehind="Update.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.Update" %>
+﻿<%@ Page Title="Update Quiz" Language="C#" MasterPageFile="~/Master/Site-Educator.Master" AutoEventWireup="true" CodeBehind="Update.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.Update" %>
 
 <%@ Register Src="~/Controls/Components/Select.ascx" TagPrefix="Component" TagName="Select" %>
 
@@ -153,10 +153,10 @@
             "
         >
 
-            <i data-lucide="plus" width="18" height="18"></i>
+            <i data-lucide="edit" width="18" height="18"></i>
 
             <span>
-                Create Quiz
+                Update Quiz
             </span>
 
         </asp:LinkButton>

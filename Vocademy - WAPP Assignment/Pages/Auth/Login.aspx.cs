@@ -99,7 +99,10 @@ namespace Vocademy___WAPP_Assignment.Pages.Auth
                     Response.Redirect("~/Pages/Admins/ViewAll.aspx");
                     break;
                 case "User":
-                    Response.Redirect("~/Pages/Quizzes/Create.aspx");
+                    Response.Redirect("~/Pages/Quizzes/Browse.aspx");
+                    break;
+                case "Educator":
+                    Response.Redirect("~/Pages/Quizzes/ViewAll.aspx");
                     break;
             }
         }

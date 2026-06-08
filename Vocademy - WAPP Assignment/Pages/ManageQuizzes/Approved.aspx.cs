@@ -17,7 +17,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
         protected void Page_Load(object sender, EventArgs e)
         {
             quizTable.ShowCreateButton = false;
-            quizTable.BaseUrl = "Quizzes";
+            quizTable.BaseUrl = "ManageQuizzes";
             quizTable.EntityName = "Quizzes";
             quizTable.OnAction += handleQuizAction;
 
@@ -89,7 +89,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
             }
 
             quizTable.DataSource = quizData;
-            quizTable.BaseUrl = "Quizzes";
+            quizTable.BaseUrl = "ManageQuizzes";
             quizTable.EntityName = "Quizze";
             quizTable.BindGrid();
         }

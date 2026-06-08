@@ -1,4 +1,4 @@
-﻿<%@ Page Title="View Quiz" Language="C#" MasterPageFile="~/Master/Site-User.Master" AutoEventWireup="true" CodeBehind="View.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.View" %>
+﻿<%@ Page Title="View Quiz" Language="C#" MasterPageFile="~/Master/Site-Educator.Master" AutoEventWireup="true" CodeBehind="View.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.View" %>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
 
