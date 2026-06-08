@@ -38,15 +38,15 @@
 
     <ItemTemplate>
 
-    <a
-        href='/test.aspx?id=<%# Eval(KeyField.ToString()) %>'
-        class="
-            flex flex-col justify-between
-            p-6
-            card gradient-hover rounded-[var(--square)]
-            transition overflow-hidden cursor-pointer hover:scale-[1.01]
-        "
-    >
+        <a
+            href='<%# GetNavigateUrl(Container.DataItem) %>'
+            class="
+                flex flex-col justify-between
+                p-6
+                card gradient-hover rounded-[var(--square)]
+                transition overflow-hidden cursor-pointer hover:scale-[1.01]
+            "
+        >
 
         <!-- content container -->
         <asp:PlaceHolder

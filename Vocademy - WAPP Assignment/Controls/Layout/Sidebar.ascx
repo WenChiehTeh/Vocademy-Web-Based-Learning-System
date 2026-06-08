@@ -202,23 +202,99 @@
                 </div>
             </div>
 
-            <a href='<%= ResolveUrl("~/Pages/Settings.aspx") %>'
-               class="
-                    flex items-center gap-3
-                    p-1
-                    hover:bg-[var(--bg-light)] text-[var(--text)]
-                    font-semibold
-                    rounded-[var(--square)]
-                    transition
-                "
-            >
-                <span class="flex items-center justify-center w-4 h-4">
-                    <i data-lucide="book-open" class="w-4 h-4"></i>
-                </span>
-                <span>
-                    Lessons
-                </span>
-            </a>
+            <div>
+                <button
+                    type="button"
+                    onclick="toggleMenu('lessonsMenu', 'lessonsChevron')"
+                    class="
+                        w-full
+                        flex items-center justify-between
+                        p-1
+                        hover:bg-[var(--bg-light)]
+                        text-[var(--text)]
+                        font-semibold
+                        rounded-[var(--square)]
+                        transition
+                    "
+                >
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center justify-center w-4 h-4">
+                            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                        </span>
+                        <span>
+                            Lessons
+                        </span>
+                    </div>
+
+                    <i id="lessonsChevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                </button>
+
+                <div
+                    id="lessonsMenu"
+                    class="
+                        hidden
+                        ml-2 mt-1 pl-4
+                        border-l border-[var(--border-muted)]
+                        space-y-1
+                    "
+                >
+                    <a
+                        href='<%= ResolveUrl("~/Pages/ManageLessons/Pending.aspx") %>'
+                        class="
+                            block
+                            p-1 pl-2
+                            text-sm
+                            font-semibold
+                            rounded-[var(--square)]
+                            transition
+
+                            <%= Request.Path.Contains("Pending")
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
+                            : "hover:bg-[var(--bg-light)]" %>
+                        "
+                    >
+                        Pending Approval
+                    </a>
+
+                    <a
+                        href='<%= ResolveUrl("~/Pages/ManageLessons/Approved.aspx") %>'
+                        class="
+                            block
+                            p-1 pl-2
+                            text-sm
+                            hover:bg-[var(--bg-light)]
+                            font-semibold
+                            rounded-[var(--square)]
+                            transition
+
+                            <%= Request.Path.Contains("Approved")
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
+                            : "hover:bg-[var(--bg)]" %>
+                        "
+                    >
+                        Approved
+                    </a>
+
+                    <a
+                        href='<%= ResolveUrl("~/Pages/ManageLessons/Rejected.aspx") %>'
+                        class="
+                            block
+                            p-1 pl-2
+                            text-sm
+                            hover:bg-[var(--bg-light)]
+                            font-semibold
+                            rounded-[var(--square)]
+                            transition
+
+                            <%= Request.Path.Contains("Rejected")
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
+                            : "hover:bg-[var(--bg)]" %>
+                        "
+                    >
+                        Rejected
+                    </a>
+                </div>
+            </div>
 
             <a href='<%= ResolveUrl("~/Pages/Languages/ViewAll.aspx") %>'
                class="

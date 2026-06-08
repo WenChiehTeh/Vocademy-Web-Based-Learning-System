@@ -31,7 +31,7 @@
                 EntityName="quiz"
                 EntityNameSingular="quiz"
                 KeyField="QuizID"
-                NavigateUrl="/Pages/Quizzes/View.aspx"
+                NavigateUrl="/Pages/Quizzes/TakeQuiz.aspx?quizId={0}"
                 LanguageColumn="LanguageName"
                 PageSize="6"
             >

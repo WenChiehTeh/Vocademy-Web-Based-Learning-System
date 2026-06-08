@@ -12,7 +12,7 @@
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Your CSS -->
+    <!-- Custom CSS -->
     <link href="~/Content/site.css" rel="stylesheet" />
 
     <!-- Lucide Icons -->

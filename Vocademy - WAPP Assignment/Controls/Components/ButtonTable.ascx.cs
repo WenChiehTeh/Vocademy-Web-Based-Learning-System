@@ -52,6 +52,14 @@ namespace Vocademy___WAPP_Assignment.Controls.Components
             BindCards();
         }
 
+        public string GetNavigateUrl(object dataItem)
+        {
+            string key =
+                DataBinder.Eval(dataItem, KeyField).ToString();
+
+            return string.Format(NavigateUrl, key);
+        }
+
         public void BindCards()
         {
             if (DataSource == null) 
