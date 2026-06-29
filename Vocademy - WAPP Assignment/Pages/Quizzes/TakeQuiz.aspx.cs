@@ -31,7 +31,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                     return;
                 }
 
-                var quiz = LoadQuiz(quizId);
+                var quiz = loadQuiz(quizId);
 
                 if (quiz == null)
                 {
@@ -101,11 +101,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
     RatingDoneField.Value = "1";
 }
 
-        // ─────────────────────────────────────────────────────────────
-        // Data: Load quiz + questions + choices
-        // ─────────────────────────────────────────────────────────────
-
-        private QuizDoDto LoadQuiz(int quizId)
+        private QuizDoDto loadQuiz(int quizId)
         {
             QuizDoDto quiz = null;
 
@@ -113,14 +109,20 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
             {
                 connection.Open();
 
-                // ── quiz header ──
                 using (var command = new SqlCommand(@"
-                    SELECT  q.QuizId, q.Title, q.Difficulty, q.Description,
-                            l.Name AS LanguageName
-                    FROM    Quizzes   q
-                    JOIN    Languages l ON l.LanguageId = q.LanguageId
-                    WHERE   q.QuizId    = @QuizId
-                      AND   q.IsApproved = 1", connection))
+                    SELECT  
+                        Quizzes.QuizId,
+                        Quizzes.Title,
+                        Quizzes.Difficulty,
+                        Quizzes.Description,
+                        Languages.Name AS LanguageName
+                    FROM Quizzes
+                    JOIN Languages
+                    ON Languages.LanguageId = Quizzes.LanguageId
+                    WHERE 
+                        Quizzes.QuizId = @QuizId AND
+                        Quizzes.IsApproved = 1
+                ", connection))
                 {
                     command.Parameters.AddWithValue("@QuizId", quizId);
 
@@ -140,13 +142,18 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                     }
                 }
 
-                // ── questions ──
                 using (var command = new SqlCommand(@"
-                    SELECT  QuestionId, QuestionType, QuestionText,
-                            Caption,    FilePath,      OrderIndex
-                    FROM    Questions
-                    WHERE   QuizId = @QuizId
-                    ORDER BY OrderIndex", connection))
+                    SELECT  
+                        QuestionId,
+                        QuestionType,
+                        QuestionText,
+                        Caption,
+                        FilePath,
+                        OrderIndex
+                    FROM Questions
+                    WHERE QuizId = @QuizId
+                    ORDER BY OrderIndex
+                ", connection))
                 {
                     command.Parameters.AddWithValue("@QuizId", quizId);
 
@@ -168,21 +175,25 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                     }
                 }
 
-                // ── choices (single round-trip for all questions) ──
                 if (quiz.questions.Count > 0)
                 {
-                    // build a lookup by questionId for O(1) assignment
-                    var questionMap = new Dictionary<int, QuizDoQuestionDto>();
-                    foreach (var q in quiz.questions)
-                        questionMap[q.questionId] = q;
+                    var questions = new Dictionary<int, QuizDoQuestionDto>();
+                    foreach (var question in quiz.questions)
+                        questions[question.questionId] = question;
 
                     using (var command = new SqlCommand(@"
-                        SELECT  c.ChoiceId, c.QuestionId, c.ChoiceText,
-                                c.IsCorrect, c.OrderIndex
-                        FROM    Choices   c
-                        JOIN    Questions q ON q.QuestionId = c.QuestionId
-                        WHERE   q.QuizId = @QuizId
-                        ORDER BY c.QuestionId, c.OrderIndex", connection))
+                        SELECT
+                            Choices.ChoiceId,
+                            Choices.QuestionId,
+                            Choices.ChoiceText,
+                            Choices.IsCorrect,
+                            Choices.OrderIndex
+                        FROM Choices
+                        JOIN Questions
+                        ON Questions.QuestionId = Choices.QuestionId
+                        WHERE Questions.QuizId = @QuizId
+                        ORDER BY Choices.QuestionId, Choices.OrderIndex
+                    ", connection))
                     {
                         command.Parameters.AddWithValue("@QuizId", quizId);
 
@@ -192,7 +203,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                             {
                                 int qId = reader.GetInt32(reader.GetOrdinal("QuestionId"));
 
-                                if (!questionMap.TryGetValue(qId, out var question)) continue;
+                                if (!questions.TryGetValue(qId, out var question)) continue;
 
                                 question.choices.Add(new QuizDoChoiceDto
                                 {
@@ -210,10 +221,6 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
             return quiz;
         }
 
-        // ─────────────────────────────────────────────────────────────
-        // Data: Save attempt + answers (single transaction)
-        // ─────────────────────────────────────────────────────────────
-
         private int SaveAttempt(int userId, int quizId, int score, int totalQuestions,
                                 List<QuizAnswerDto> answers)
         {
@@ -225,15 +232,13 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                 {
                     try
                     {
-                        // 1. Insert the attempt row
                         int attemptId;
 
                         using (var command = new SqlCommand(@"
-                            INSERT INTO UserQuizAttempts
-                                (UserId, QuizId, StartedAt, CompletedAt, Score, TotalQuestions)
-                            VALUES
-                                (@UserId, @QuizId, GETDATE(), GETDATE(), @Score, @Total);
-                            SELECT SCOPE_IDENTITY();", connection, transaction))
+                            INSERT INTO UserQuizAttempts (UserId, QuizId, StartedAt, CompletedAt, Score, TotalQuestions)
+                            VALUES (@UserId, @QuizId, GETDATE(), GETDATE(), @Score, @Total);
+                            SELECT SCOPE_IDENTITY();
+                        ", connection, transaction))
                         {
                             command.Parameters.AddWithValue("@UserId", userId);
                             command.Parameters.AddWithValue("@QuizId", quizId);
@@ -243,14 +248,12 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                             attemptId = Convert.ToInt32(command.ExecuteScalar());
                         }
 
-                        // 2. Insert each answer
                         foreach (var answer in answers)
                         {
                             using (var command = new SqlCommand(@"
-                                INSERT INTO UserQuizAnswers
-                                    (AttemptId, QuestionId, ChoiceId, IsCorrect, AnsweredAt)
-                                VALUES
-                                    (@AttemptId, @QuestionId, @ChoiceId, @IsCorrect, GETDATE())", connection, transaction))
+                                INSERT INTO UserQuizAnswers (AttemptId, QuestionId, ChoiceId, IsCorrect, AnsweredAt)
+                                VALUES (@AttemptId, @QuestionId, @ChoiceId, @IsCorrect, GETDATE())
+                            ", connection, transaction))
                             {
                                 command.Parameters.AddWithValue("@AttemptId", attemptId);
                                 command.Parameters.AddWithValue("@QuestionId", answer.questionId);

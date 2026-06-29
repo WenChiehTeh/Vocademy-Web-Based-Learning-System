@@ -25,7 +25,7 @@
         <div class="xl:col-span-2">
             <div class="bg-[var(--bg)] rounded-[var(--radius)] box-shadow overflow-hidden">
 
-                <div class="p-6 bg-[var(--bg-light)] box-shadow">
+                <div class="px-6 py-4 bg-[var(--bg-light)] box-shadow">
 
                     <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)]">Create Language</h1>
                     <p class="text-sm text-[var(--text-muted)] mt-1">Creating a language</p>
@@ -75,10 +75,8 @@
                                 h-10
                                 px-3 py-2
                                 inline-flex items-center gap-2
-                                hover:bg-[var(--primary)]
-                                font-semibold text-sm text-[var(--primary)] hover:text-[var(--bg-light)]
-                                rounded-[var(--radius)] border border-[var(--primary)]
-                                transition cursor-pointer
+                                font-semibold text-sm text-[var(--primary)] hover:text-[var(--secondary)]
+                                transition cursor-pointer hover:underline
                             "
                         >
                                 <i data-lucide="x" width="18" height="18"></i>
