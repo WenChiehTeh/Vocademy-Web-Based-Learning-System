@@ -34,6 +34,28 @@
         <!-- ADD LINKS HERE GANG -->
         <div class="space-y-1">
             <div>
+                <a href='<%= ResolveUrl("~/Pages/Home/Admin.aspx") %>'
+                   class="
+                        flex items-center gap-3
+                        p-1
+                        text-[var(--text)]
+                        font-semibold
+                        rounded-[var(--square)]
+                        transition
+
+                        <%= Request.Path.Contains("Home/Admin")
+                        ? "bg-[var(--primary)] text-[var(--bg)]"
+                        : "hover:bg-[var(--bg-light)]" %>
+                    "
+                >
+                    <span class="flex items-center justify-center w-4 h-4">
+                        <i data-lucide="chart-column" class="w-4 h-4"></i>
+                    </span>
+                    <span>
+                        Dashboard
+                    </span>
+                </a>
+
                 <button
                     type="button"
                     onclick="toggleMenu('usersMenu', 'usersChevron')"
@@ -85,6 +107,24 @@
                         "
                     >
                         Users
+                    </a>
+
+                    <a
+                        href='<%= ResolveUrl("~/Pages/Educators/ViewAll.aspx") %>'
+                        class="
+                            block
+                            p-1 pl-2
+                            text-sm
+                            font-semibold
+                            rounded-[var(--square)]
+                            transition
+
+                            <%= Request.Path.Contains("Educators")
+                            ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
+                            : "hover:bg-[var(--bg-light)]" %>
+                        "
+                    >
+                        Educators
                     </a>
 
                     <a

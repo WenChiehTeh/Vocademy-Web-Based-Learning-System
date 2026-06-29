@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Quiz" Language="C#" MasterPageFile="~/Master/Site-Educator.Master" AutoEventWireup="true" CodeBehind="TakeQuiz.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.TakeQuiz" %>
+﻿<%@ Page Title="Quiz" Language="C#" MasterPageFile="~/Master/Site-User.Master" AutoEventWireup="true" CodeBehind="TakeQuiz.aspx.cs" Inherits="Vocademy___WAPP_Assignment.Pages.Quizzes.TakeQuiz" %>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
 
@@ -85,22 +85,23 @@
 </template>
 
 <template id="tplAudio">
-    <div class="space-y-4">
-        <div class="flex items-center gap-4 px-4 py-3 rounded-2xl"
-             style="background:var(--bg); border:1px solid var(--border);">
-            <button type="button"
-                    class="audio-play-btn w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition"
-                    style="background:var(--primary); color:var(--bg-light);">
-                <i data-lucide="play" width="18" height="18"></i>
-            </button>
-            <div class="min-w-0">
-                <p class="audio-caption hidden text-sm font-medium truncate" style="color:var(--text);"></p>
-                <p class="text-xs" style="color:var(--text-muted);">Tap to listen</p>
-            </div>
+    <div class="flex items-center gap-4 px-4 py-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+
+        <audio class="audio-el hidden"></audio>
+
+        <button
+            type="button"
+            class="audio-play-btn w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition bg-[var(--primary)] text-[var(--bg-light)]">
+            <i data-lucide="play" class="w-[18px] h-[18px]"></i>
+        </button>
+
+        <div class="min-w-0">
+            <p class="audio-caption hidden text-sm font-medium truncate text-[var(--text)]"></p>
+            <p class="text-xs text-[var(--text-muted)]">Tap to listen</p>
         </div>
-        <audio class="audio-el hidden" preload="metadata"></audio>
-        <p class="question-text hidden text-lg font-semibold" style="color:var(--text);"></p>
     </div>
+
+    <p class="question-text hidden text-lg font-semibold text-[var(--text)]"></p>
 </template>
 
 <template id="choiceTemplate">

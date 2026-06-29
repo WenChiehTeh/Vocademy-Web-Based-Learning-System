@@ -31,7 +31,7 @@
                 EntityName="lesson"
                 EntityNameSingular="lesson"
                 KeyField="LessonID"
-                NavigateUrl="/Pages/Lessons/View.aspx"
+                NavigateUrl="/Pages/Lessons/TakeLesson.aspx?lessonId={0}"
                 LanguageColumn="LanguageName"
                 PageSize="6"
             >

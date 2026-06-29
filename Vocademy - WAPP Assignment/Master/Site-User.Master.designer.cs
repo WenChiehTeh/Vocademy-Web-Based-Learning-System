@@ -15,15 +15,6 @@ namespace Vocademy___WAPP_Assignment.Master
     {
 
         /// <summary>
-        /// TitleContent control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ContentPlaceHolder TitleContent;
-
-        /// <summary>
         /// Header1 control.
         /// </summary>
         /// <remarks>
@@ -40,14 +31,5 @@ namespace Vocademy___WAPP_Assignment.Master
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
-
-        /// <summary>
-        /// Footer1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Vocademy___WAPP_Assignment.Controls.Layout.Footer Footer1;
     }
 }

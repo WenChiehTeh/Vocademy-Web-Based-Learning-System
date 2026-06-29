@@ -9,9 +9,10 @@ namespace Vocademy___WAPP_Assignment.Controls.Layout
 {
     public partial class Header : System.Web.UI.UserControl
     {
+        public string Username { get; private set; }
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            Username = Session["Username"]?.ToString();
         }
     }
 }
