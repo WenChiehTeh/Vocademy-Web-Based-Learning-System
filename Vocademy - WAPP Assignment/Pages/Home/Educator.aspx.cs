@@ -16,6 +16,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Home
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Educator")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             if (!IsPostBack)
             {
                 //int userId = Convert.ToInt32(Session["UserId"]);

@@ -19,6 +19,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Lessons
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("~/Pages/Auth/Login.aspx");
+                return;
+            }
             if (!IsPostBack)
             {
                 if (CurrentUserId == 0)

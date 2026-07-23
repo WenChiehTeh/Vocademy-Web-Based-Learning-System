@@ -18,6 +18,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Educator")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             if (!IsPostBack)
             {
                 loadLanguages();
@@ -64,6 +69,12 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
         protected void SubmitBtn_Click(object sender, EventArgs e)
         {
             // process meta
+            if (!int.TryParse(Request.QueryString["id"], out int quizId))
+            {
+                Response.Redirect("~/Pages/Errors/404.aspx");
+                return;
+            }
+
             var title = QuizTitle.Text.Trim();
             var description = QuizDescription.Text.Trim();
             var difficulty = DifficultyInput.SelectedValue;
@@ -101,7 +112,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
             var deserializer = new JavaScriptSerializer();
             var questions = deserializer.Deserialize<List<QuestionDto>>(questionData);
 
-            // ── 3. Save uploaded files & match to questions ─────────────────────
+            // ── Save uploaded files & match to questions ─────────────────────
             string basePath = Server.MapPath("~/Uploads");
             string imagePath = Path.Combine(basePath, "Images");
             string audioPath = Path.Combine(basePath, "Audio");
@@ -114,35 +125,14 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
             {
                 if (q.type == "image" || q.type == "audio")
                 {
-                    // File inputs are named fileImg_{index} or fileAud_{index}
                     var prefix = q.type == "image" ? "fileImg_" : "fileAud_";
-
-                    ShowPageError(
-                        "Looking for file key: "
-                        + prefix + q.index
-                    );
-
                     var postedFile = Request.Files[prefix + q.index];
-
-                    if (postedFile == null)
-                    {
-                        ShowPageError(
-                            "postedFile NULL for key: "
-                            + prefix + q.index
-                        );
-
-                        return;
-                    }
 
                     if (postedFile != null && postedFile.ContentLength > 0)
                     {
-                        // Get extension safely
                         var ext = Path.GetExtension(postedFile.FileName).ToLowerInvariant();
-
-                        // Generate unique filename
                         var fileName = $"{Guid.NewGuid()}{ext}";
 
-                        // Decide target folder
                         string targetFolder;
                         string virtualFolder;
 
@@ -157,15 +147,13 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                             virtualFolder = "/Uploads/Audio/";
                         }
 
-                        // Full physical path
                         var savePath = Path.Combine(targetFolder, fileName);
-
-                        // Save file
                         postedFile.SaveAs(savePath);
-
-                        // Save relative path to DB
                         q.filePath = virtualFolder + fileName;
                     }
+                    // else: no new file was uploaded for this question — q.filePath
+                    // stays whatever the client sent, which loadQuiz()/loadExistingImage()
+                    // already populated from the DB, so existing media is preserved.
                 }
             }
 
@@ -175,38 +163,30 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                 {
                     connection.Open();
 
-                    int quizId;
-
-                    System.Diagnostics.Debug.WriteLine(basePath);
-
-                    using (var insertQuizCommand = new SqlCommand(@"
-                        INSERT INTO Quizzes
-                        (
-                            Title,
-                            Description,
-                            CreatedAt,
-                            CreatedBy,
-                            LanguageId,
-                            Difficulty
-                        )
-                        VALUES
-                        (
-                            @title,
-                            @desc,
-                            GETDATE(),
-                            @createdBy,
-                            @languageId,
-                            @difficulty
-                        );
-
-                        SELECT SCOPE_IDENTITY();", connection))
+                    using (var updateQuizCommand = new SqlCommand(@"
+                UPDATE Quizzes
+                SET
+                    Title = @title,
+                    Description = @desc,
+                    LanguageId = @languageId,
+                    Difficulty = @difficulty
+                WHERE QuizId = @quizId", connection))
                     {
-                        insertQuizCommand.Parameters.AddWithValue("@title", title);
-                        insertQuizCommand.Parameters.AddWithValue("@desc", (object)description ?? DBNull.Value);
-                        insertQuizCommand.Parameters.AddWithValue("@createdBy", currentUserId);
-                        insertQuizCommand.Parameters.AddWithValue("@languageId", languageId);
-                        insertQuizCommand.Parameters.AddWithValue("@difficulty", DifficultyInput.SelectedValue);
-                        quizId = Convert.ToInt32(insertQuizCommand.ExecuteScalar());
+                        updateQuizCommand.Parameters.AddWithValue("@title", title);
+                        updateQuizCommand.Parameters.AddWithValue("@desc", (object)description ?? DBNull.Value);
+                        updateQuizCommand.Parameters.AddWithValue("@languageId", languageId);
+                        updateQuizCommand.Parameters.AddWithValue("@difficulty", difficulty);
+                        updateQuizCommand.Parameters.AddWithValue("@quizId", quizId);
+                        updateQuizCommand.ExecuteNonQuery();
+                    }
+
+                    // Wipe the old question/choice set for this quiz before
+                    // re-inserting — Choices cascades from Questions via FK.
+                    using (var deleteQuestionsCommand = new SqlCommand(@"
+                DELETE FROM Questions WHERE QuizId = @quizId", connection))
+                    {
+                        deleteQuestionsCommand.Parameters.AddWithValue("@quizId", quizId);
+                        deleteQuestionsCommand.ExecuteNonQuery();
                     }
 
                     foreach (var question in questions)
@@ -214,25 +194,25 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                         int questionId;
 
                         using (var insertQuestionCommand = new SqlCommand(@"
-                            INSERT INTO Questions 
-                            (
-                                QuizId,
-                                QuestionType,
-                                QuestionText,
-                                Caption,
-                                FilePath,
-                                OrderIndex
-                            )
-                            VALUES
-                            (
-                                @quizId,
-                                @type,
-                                @text,
-                                @caption,
-                                @filePath,
-                                @orderIndex
-                            );
-                            SELECT SCOPE_IDENTITY();", connection))
+                    INSERT INTO Questions 
+                    (
+                        QuizId,
+                        QuestionType,
+                        QuestionText,
+                        Caption,
+                        FilePath,
+                        OrderIndex
+                    )
+                    VALUES
+                    (
+                        @quizId,
+                        @type,
+                        @text,
+                        @caption,
+                        @filePath,
+                        @orderIndex
+                    );
+                    SELECT SCOPE_IDENTITY();", connection))
                         {
                             insertQuestionCommand.Parameters.AddWithValue("@quizId", quizId);
                             insertQuestionCommand.Parameters.AddWithValue("@type", question.type);
@@ -248,20 +228,20 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
                             var choice = question.choices[choiceIndex];
 
                             using (var insertChoiceCommand = new SqlCommand(@"
-                                INSERT INTO Choices
-                                (
-                                    QuestionId,
-                                    ChoiceText,
-                                    IsCorrect,
-                                    OrderIndex
-                                )
-                                VALUES
-                                (
-                                    @questionId,
-                                    @text,
-                                    @isCorrect,
-                                    @orderIndex
-                                )", connection))
+                        INSERT INTO Choices
+                        (
+                            QuestionId,
+                            ChoiceText,
+                            IsCorrect,
+                            OrderIndex
+                        )
+                        VALUES
+                        (
+                            @questionId,
+                            @text,
+                            @isCorrect,
+                            @orderIndex
+                        )", connection))
                             {
                                 insertChoiceCommand.Parameters.AddWithValue("@questionId", questionId);
                                 insertChoiceCommand.Parameters.AddWithValue("@text", choice.text);

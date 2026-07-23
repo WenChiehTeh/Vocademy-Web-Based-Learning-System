@@ -15,9 +15,30 @@ namespace Vocademy___WAPP_Assignment.Pages.Auth
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserId"] != null)
+            if (Session["UserId"] != null && Session["Role"] != null)
             {
-                Response.Redirect("~/Home.aspx");
+                string role = Session["Role"].ToString();
+
+                switch (role)
+                {
+                    case "Admin":
+                        Response.Redirect("~/Pages/Home/Admin.aspx");
+                        break;
+
+                    case "Educator":
+                        Response.Redirect("~/Pages/Home/Educator.aspx");
+                        break;
+
+                    case "User":
+                        Response.Redirect("~/Pages/Home/User.aspx");
+                        break;
+
+                    default:
+                        Session.Clear();
+                        Session.Abandon();
+                        Response.Redirect("~/Pages/Auth/Login.aspx");
+                        break;
+                }
             }
         }
 
@@ -25,7 +46,6 @@ namespace Vocademy___WAPP_Assignment.Pages.Auth
         {
             var email = EmailBox.Text.Trim().ToLower();
             var password = PasswordBox.Text;
-            var rememberMe = RememberMe.Checked;
 
             if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
             {
@@ -72,37 +92,17 @@ namespace Vocademy___WAPP_Assignment.Pages.Auth
                 }
             }
 
-            if (rememberMe)
-            {
-                var ticket = new FormsAuthenticationTicket(
-                    version: 1,
-                    name: email,
-                    issueDate: DateTime.Now,
-                    expiration: DateTime.Now.AddDays(30),
-                    isPersistent: true,
-                    userData: ""
-                );
-                var encrypted = FormsAuthentication.Encrypt(ticket);
-                var cookie = new HttpCookie(FormsAuthentication.FormsCookieName, encrypted)
-                {
-                    Expires = ticket.Expiration,
-                    HttpOnly = true,
-                    Secure = Request.IsSecureConnection
-                };
-                Response.Cookies.Add(cookie);
-            }
-
             var roleName = Session["Role"].ToString();
             switch (roleName)
             {
                 case "Admin":
-                    Response.Redirect("~/Pages/Admins/ViewAll.aspx");
+                    Response.Redirect("~/Pages/Home/Admin.aspx");
                     break;
                 case "User":
-                    Response.Redirect("~/Pages/Quizzes/Browse.aspx");
+                    Response.Redirect("~/Pages/Home/User.aspx");
                     break;
                 case "Educator":
-                    Response.Redirect("~/Pages/Quizzes/ViewAll.aspx");
+                    Response.Redirect("~/Pages/Home/Educator.aspx");
                     break;
             }
         }

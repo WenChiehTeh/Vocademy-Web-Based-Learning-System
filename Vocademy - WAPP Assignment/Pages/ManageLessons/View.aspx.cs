@@ -16,6 +16,11 @@ namespace Vocademy___WAPP_Assignment.Pages.ManageLessons
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Admin")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             loadLesson();
         }
 

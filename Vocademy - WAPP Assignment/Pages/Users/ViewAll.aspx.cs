@@ -16,6 +16,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Users
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Admin")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             UserTable.OnDelete += deleteUser;
             UserTable.BaseUrl = "Users";
             UserTable.EntityName = "User";

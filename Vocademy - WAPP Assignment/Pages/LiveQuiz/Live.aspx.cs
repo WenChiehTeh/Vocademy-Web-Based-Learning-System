@@ -17,6 +17,12 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("~/Pages/Auth/Login.aspx");
+                return;
+
+            }
             if (IsPostBack) return;
 
             string roomCode = Request.QueryString["roomCode"];
@@ -94,7 +100,7 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
 
                 // Load questions
                 var qCmd = new SqlCommand(@"
-                    SELECT QuestionId, QuestionText, OrderIndex
+                    SELECT QuestionId, QuestionText, OrderIndex, QuestionType, FilePath, Caption
                     FROM Questions
                     WHERE QuizId = @QuizId
                     ORDER BY OrderIndex
@@ -111,6 +117,9 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
                         questionId = Convert.ToInt32(qReader["QuestionId"]),
                         questionText = qReader["QuestionText"].ToString(),
                         orderIndex = Convert.ToInt32(qReader["OrderIndex"]),
+                        type = qReader["QuestionType"].ToString(),
+                        filePath = qReader["FilePath"] == DBNull.Value ? null : qReader["FilePath"].ToString(),
+                        caption = qReader["Caption"] == DBNull.Value ? null : qReader["Caption"].ToString(),
                         choices = new List<LiveChoiceDto>()
                     });
                 }
@@ -167,6 +176,9 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
         public int questionId { get; set; }
         public string questionText { get; set; }
         public int orderIndex { get; set; }
+        public string type { get; set; }
+        public string filePath { get; set; }
+        public string caption { get; set; }
         public List<LiveChoiceDto> choices { get; set; }
     }
 

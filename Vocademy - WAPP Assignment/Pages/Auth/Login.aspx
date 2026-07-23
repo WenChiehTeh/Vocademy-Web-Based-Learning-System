@@ -190,18 +190,6 @@
 
                     </div>
 
-                    <div class="flex items-center justify-between text-sm">
-                        <label class="
-                                flex items-center gap-2 
-                                text-[var(--text-muted)]
-                                cursor-pointer select-none
-                            "
-                        >
-                            <asp:CheckBox runat="server" ID="RememberMe" />
-                            Remember me
-                        </label>
-                    </div>
-
                     <div class="h-px w-full bg-[var(--border)]"></div>
 
                     <asp:Button

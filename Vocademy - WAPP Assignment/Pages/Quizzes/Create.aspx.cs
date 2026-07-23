@@ -20,6 +20,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Quizzes
 
         protected void Page_Load(object sender, EventArgs e) 
         {
+            if (Session["Role"]?.ToString() != "Educator")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             if (!IsPostBack)
             {
                 loadLanguages();

@@ -15,6 +15,14 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
     public partial class Join : System.Web.UI.Page
     {
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("~/Pages/Auth/Login.aspx");
+                return;
+            }
+        }
         protected void btnJoin_Click(object sender, EventArgs e)
         {
             int userId = Convert.ToInt32(Session["UserId"]);

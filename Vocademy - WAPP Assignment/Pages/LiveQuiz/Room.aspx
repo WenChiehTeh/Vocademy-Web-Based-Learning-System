@@ -14,30 +14,43 @@
 
         <div class="card p-6 rounded-[var(--radius)]">
 
-            <h2 class="text-2xl font-semibold">
-                Create Live Quiz Room
-            </h2>
+        <h1 class="text-2xl font-bold text-[var(--text)]">Create a Room</h1>
+        <p class="text-sm text-[var(--text-muted)]">Create a room for other participants to join the quiz</p>
 
             <div class="grid md:grid-cols-2 gap-4 mt-6">
 
                 <div>
-                    <label>Points Per Question</label>
+                    <label class="text-sm font-medium text-[var(--text)]">Points Per Question</label>
 
                     <asp:TextBox
                         ID="txtPoints"
                         runat="server"
                         Text="100"
-                        CssClass="input-field w-full mt-2 p-3 rounded-[var(--square)]" />
+                        CssClass="
+                            w-full 
+                            px-3 py-2 
+                            rounded-[var(--square)] border border-[var(--border)] 
+                            bg-[var(--bg-light)] text-[var(--text)] text-sm 
+                            input-field transition
+                        " 
+                    />
                 </div>
 
                 <div>
-                    <label>Timer Per Question (Seconds)</label>
+                    <label class="text-sm font-medium text-[var(--text)]">Timer Per Question (Seconds)</label>
 
                     <asp:TextBox
                         ID="txtTimer"
                         runat="server"
                         Text="20"
-                        CssClass="input-field w-full mt-2 p-3 rounded-[var(--square)]" />
+                        CssClass="
+                            w-full 
+                            px-3 py-2 
+                            rounded-[var(--square)] border border-[var(--border)] 
+                            bg-[var(--bg-light)] text-[var(--text)] text-sm 
+                            input-field transition
+                        "  
+                    />
                 </div>
 
             </div>
@@ -50,13 +63,11 @@
                     Text="Create Room"
                     CssClass="
                         px-6 py-3
-                        bg-[var(--primary)]
-                        text-[var(--bg-light)]
-                        rounded-[var(--radius)]
-                        button-shadow
-                        font-semibold
-                        cursor-pointer
-                    "
+                        bg-[var(--primary)] hover:bg-[var(--secondary)]
+                        font-semibold text-sm text-[var(--bg-light)]
+                        rounded-[var(--radius)] button-shadow
+                        cursor-pointer transition duration-200
+                   "
                     OnClick="btnCreateRoom_Click" />
 
             </div>
@@ -235,21 +246,6 @@
                     ">
 
                     <asp:Button
-                        ID="btnCreateRoom"
-                        runat="server"
-                        Text="Create Room"
-                        CssClass="
-                            px-5 py-3
-                            bg-[var(--bg-light)]
-                            text-[var(--text)]
-                            rounded-[var(--radius)]
-                            button-shadow
-                            font-semibold
-                            cursor-pointer
-                        "
-                        OnClick="btnCreateRoom_Click" />
-
-                    <asp:Button
                         ID="btnStartQuiz"
                         runat="server"
                         Text="Start Quiz"
@@ -293,25 +289,32 @@
             console.log("SignalR Error", err);
         });
 
-    hub.client.participantJoined = function(username) {
+    hub.client.participantJoined = function (username) {
         const list = document.getElementById('<%= participantList.ClientID %>');
+        const countEl = document.getElementById('<%= participantCount.ClientID %>');
 
         list.insertAdjacentHTML(
             'beforeend',
-
             `
-                <div class="
-                    flex items-center gap-3
-                    p-3
-                    card
-                    rounded-[var(--square)]
-                ">
-                    <span>${username}</span>
-                </div>
-            `
-                );
+            <div class="
+                card
+                flex items-center gap-3
+                w-full
+                px-4 py-3
+                bg-gradient gradient-hover
+                text-left text-[var(--text)]
+                rounded-[var(--square)] border-[var(--border)]
+                transition-all duration-150
+            ">
+                <i data-lucide="user-round" class="w-4 h-4 text-[var(--primary)]"></i>
+                <span>${username}</span>
+            </div>
+        `
+        );
 
-                lucide.createIcons();
+        countEl.textContent = parseInt(countEl.textContent, 10) + 1;
+
+        lucide.createIcons();
     };
 
     hub.client.quizStarted = function () {

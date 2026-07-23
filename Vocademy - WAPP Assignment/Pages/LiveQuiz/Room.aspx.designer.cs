@@ -96,15 +96,6 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl participantList;
 
         /// <summary>
-        /// btnCreateRoom control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnCreateRoom;
-
-        /// <summary>
         /// btnStartQuiz control.
         /// </summary>
         /// <remarks>

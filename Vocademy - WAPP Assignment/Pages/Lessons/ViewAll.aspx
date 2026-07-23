@@ -93,13 +93,13 @@
 
                                 <div class="flex items-center gap-1 text-sm text-[var(--text-muted)]">
                                     <i data-lucide="star" width="16" height="16" class="text-yellow-400 fill-yellow-400"></i>
-                                    <span>4.8</span>
+                                        <span>
+                                            <%# Convert.ToInt32(Eval("TotalRatings")) > 0
+                                                    ? Eval("AverageRating", "{0:0.0}")
+                                                    : "No Ratings" %>
+                                        </span>
                                 </div>
 
-                                <div class="flex items-center gap-1 text-sm text-[var(--text-muted)]">
-                                    <i data-lucide="users" width="16" height="16"></i>
-                                    <span>12 Attempts</span>
-                                </div>
 
                             </div>
 

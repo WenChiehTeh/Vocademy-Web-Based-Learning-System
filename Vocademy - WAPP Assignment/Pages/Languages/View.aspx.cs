@@ -17,6 +17,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Languages
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Admin")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             var id = Request.QueryString["id"];
 
             if (string.IsNullOrEmpty(id))
