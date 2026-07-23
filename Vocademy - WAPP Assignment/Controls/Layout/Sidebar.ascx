@@ -15,14 +15,11 @@
     <div class="p-3">
         <div 
             class="
-                flex items-center justify-between
+                flex items-center justify-center
                 px-3 py-2
                 box-shadow bg-[var(--bg-light)]
                 rounded-[var(--square)]">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 bg-indigo-500 rounded-md flex items-center justify-center">
-                    <span class="text-white text-sm font-bold">A</span>
-                </div>
                 <div>
                     <p class="text-3xl text-[var(--primary)] font-bold tracking-tight">Vocademy</p>
                 </div>
@@ -379,7 +376,7 @@
             </div>
             <div class="p-1 hover:bg-[var(--bg-light)] rounded-[var(--square)] transition">
                 <a 
-                    href='<%= ResolveUrl("~/Pages/Auth/Login.aspx") %>'
+                    href='<%= ResolveUrl("~/Pages/Auth/Logout.aspx") %>'
                 >
                     <i data-lucide="log-out" class="w-6 h-6"></i>
                 </a>

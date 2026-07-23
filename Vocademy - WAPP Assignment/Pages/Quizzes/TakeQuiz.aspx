@@ -197,7 +197,7 @@
         </p>
 
         <a id="btnGoHome"
-            href="/Pages/Quizzes/Index.aspx"
+            href="/Pages/Quizzes/Browse.aspx"
             class="hidden rounded-[var(--radius)] bg-[var(--primary)] hover:bg-[var(--secondary)] button-shadow px-7 py-3 text-sm font-semibold text-[var(--bg-light)] shadow-md transition-all duration-150">
             Back to Home
         </a>

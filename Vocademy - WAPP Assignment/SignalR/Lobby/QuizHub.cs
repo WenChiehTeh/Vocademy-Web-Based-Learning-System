@@ -132,12 +132,16 @@ namespace Vocademy___WAPP_Assignment.SignalR.Lobby
         /// Triggered when the timer runs out client-side. Any client may call
         /// this (player or dashboard); it's idempotent against DB state.
         /// </summary>
-        public void TimeUp(string roomCode)
+        public void TimeUp(string roomCode, int expectedIndex)
         {
             using (var connection = new SqlConnection(DATABASE_KEY))
             {
                 connection.Open();
                 int currentIndex = GetCurrentIndex(connection, roomCode);
+
+                // A timer from a question the room has already moved past — ignore it.
+                if (currentIndex != expectedIndex) return;
+
                 int questionId = GetQuestionIdAtIndex(connection, roomCode, currentIndex);
                 if (questionId == 0) return;
 

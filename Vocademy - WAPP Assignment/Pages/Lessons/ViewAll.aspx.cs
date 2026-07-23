@@ -17,6 +17,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Lessons
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Educator")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             if (!IsPostBack)
             {
                 loadLessons();
@@ -32,43 +37,46 @@ namespace Vocademy___WAPP_Assignment.Pages.Lessons
 
         private void loadLessons()
         {
-            int currentUserId = Session["UserId"] != null
-                ? Convert.ToInt32(Session["UserId"])
-                : 1;
+            int currentUserId = Convert.ToInt32(Session["UserId"]);
 
             DataTable cardTable = new DataTable();
 
             using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
             {
                 string query = @"
-                    SELECT
-                        LessonId,
-                        Title,
-                        Description,
-                        Difficulty,
-                        Lessons.CreatedAt,
-                        IsApproved,
-                        Languages.Name AS LanguageName
-                    FROM Lessons
-                    INNER JOIN Languages
-                    ON Lessons.LanguageId = Languages.LanguageId
-                    WHERE Lessons.CreatedBy = @userId
-                    ORDER BY Lessons.CreatedAt DESC
-                ";
+            SELECT
+                L.LessonId,
+                L.Title,
+                L.Description,
+                L.Difficulty,
+                L.CreatedAt,
+                L.IsApproved,
+                Lang.Name AS LanguageName,
+                ISNULL(R.AverageRating, 0) AS AverageRating,
+                ISNULL(R.TotalRatings, 0) AS TotalRatings
+            FROM Lessons L
+            INNER JOIN Languages Lang ON L.LanguageId = Lang.LanguageId
+            LEFT JOIN vw_LessonAverageRatings R ON R.LessonId = L.LessonId
+            WHERE L.CreatedBy = @CurrentUserId
+            ORDER BY L.CreatedAt DESC
+        ";
 
-                using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    adapter.SelectCommand.Parameters.AddWithValue("@userId", currentUserId);
-                    adapter.Fill(cardTable);
+                    command.Parameters.AddWithValue("@CurrentUserId", currentUserId);
+
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(cardTable);
+                    }
                 }
             }
 
             QuizCardTable.DataSource = cardTable;
-
-            QuizCardTable.EntityName = "Lessons";
+            QuizCardTable.EntityName = "Lesson";
             QuizCardTable.EntityNameSingular = "Lesson";
             QuizCardTable.EntityUrl = "Lessons";
-            QuizCardTable.KeyField = "LessonId";
+            QuizCardTable.KeyField = "LessonID";
 
             QuizCardTable.BindCards();
         }

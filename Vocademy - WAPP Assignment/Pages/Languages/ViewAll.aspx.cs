@@ -16,6 +16,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Languages
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Admin")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             languageTable.OnAction += handleLanguageAction;
             languageTable.BaseUrl = "Languages";
             languageTable.EntityName = "Language";

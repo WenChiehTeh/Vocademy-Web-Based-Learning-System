@@ -10,7 +10,7 @@
 
     <span class="text-[var(--text)]">/</span>
 
-    <a href='<%= ResolveUrl("~/Pages/Users/ViewAll.aspx") %>'  class="text-[var(--text)] text-sm">
+    <a href='<%= ResolveUrl("~/Pages/Admins/ViewAll.aspx") %>'  class="text-[var(--text)] text-sm">
         Admins
     </a>
 

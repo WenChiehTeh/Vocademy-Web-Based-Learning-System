@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Net.NetworkInformation;
+using System.Web;
 using System.Xml.Linq;
 using Vocademy___WAPP_Assignment.Controls.Components;
 
@@ -14,6 +15,11 @@ namespace Vocademy___WAPP_Assignment.Pages.Languages
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["Role"]?.ToString() != "Admin")
+            {
+                throw new HttpException(403, "Forbidden");
+            }
+
             if (!IsPostBack)
             {
                 loadStatusOptions();

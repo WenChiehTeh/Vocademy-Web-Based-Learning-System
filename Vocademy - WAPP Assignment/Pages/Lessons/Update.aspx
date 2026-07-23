@@ -402,16 +402,15 @@
     function loadExistingLesson(lessonData) {
 
         document.getElementById('<%= LessonTitle.ClientID %>').value = lessonData.title || '';
-        document.getElementById('<%= LessonDescription.ClientID %>').value = lessonData.description || '';
-        document.querySelector('#<%= LanguageInput.ClientID %> select').value = lessonData.languageId;
-        document.querySelector('#<%= DifficultyInput.ClientID %> select').value = lessonData.difficulty || '';
+    document.getElementById('<%= LessonDescription.ClientID %>').value = lessonData.description || '';
 
-        lessonData.lessonCards.forEach(function (card) {
+    setCustomSelectValue('<%= LanguageInput.ClientID %>_selectedValue', lessonData.languageId);
+    setCustomSelectValue('<%= DifficultyInput.ClientID %>_selectedValue', lessonData.difficulty);
 
-            addFlashcard();
+    lessonData.lessonCards.forEach(function (card) {
+        try {
 
-            const flashcards = document.querySelectorAll('.flashcard-card');
-            const flashcard = flashcards[flashcards.length - 1];
+            var flashcard = addFlashcard();
 
             switchType(flashcard.querySelector('[data-type="' + card.type + '"]'), card.type);
 
@@ -424,12 +423,72 @@
             if (card.type === 'image') {
                 flashcard.dataset.filepath = card.filePath || '';
                 flashcard.querySelector('.image-caption').value = card.caption || '';
+                loadExistingImagePreview(flashcard, card, flashcard.dataset.index);
             }
 
             if (card.type === 'audio') {
+                flashcard.dataset.filepath = card.filePath || '';
                 flashcard.querySelector('.audio-caption').value = card.caption || '';
+                loadExistingAudioPreview(flashcard, card, flashcard.dataset.index);
             }
-        });
+        } catch (err) {
+            console.error('Failed to load flashcard:', card, err);
+        }
+    });
+}
+
+    function setCustomSelectValue(hiddenFieldId, value) {
+        if (value === null || value === undefined || value === '') return;
+
+        var hiddenInput = document.getElementById(hiddenFieldId);
+        if (!hiddenInput) return;
+
+        var wrapper = hiddenInput.closest('.custom-select-wrapper');
+        if (!wrapper) return;
+
+        var option = wrapper.querySelector('.custom-select-option[data-value="' + value + '"]');
+        if (option) option.click();
+    }
+
+    function loadExistingImagePreview(flashcard, card, index) {
+        if (!card.filePath) return;
+
+        var preview = flashcard.querySelector('#imgPreview_' + index);
+        var empty = flashcard.querySelector('#imgEmpty_' + index);
+
+        if (!preview || !empty) return;
+
+        preview.src = card.filePath;
+        preview.classList.remove('hidden');
+        empty.classList.add('hidden');
+    }
+
+    function loadExistingAudioPreview(flashcard, card, index) {
+        if (!card.filePath) return;
+
+        var audio = flashcard.querySelector('#audEl_' + index);
+        var idle = flashcard.querySelector('#audIdle_' + index);
+        var chosen = flashcard.querySelector('#audChosen_' + index);
+        var name = flashcard.querySelector('#audName_' + index);
+        var player = flashcard.querySelector('#audPlayer_' + index);
+        var playerName = flashcard.querySelector('#audPlayerName_' + index);
+
+        if (!audio) return;
+
+        audio.src = card.filePath;
+
+        if (idle) idle.classList.add('hidden');
+        if (chosen) {
+            chosen.classList.remove('hidden');
+            chosen.classList.add('flex');
+        }
+        if (name) name.textContent = card.caption || 'Existing audio';
+
+        if (player) {
+            player.classList.remove('hidden');
+            player.classList.add('flex');
+        }
+        if (playerName) playerName.textContent = card.caption || 'Existing audio';
     }
 
     // submission

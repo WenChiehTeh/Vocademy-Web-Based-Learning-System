@@ -29,20 +29,22 @@ namespace Vocademy___WAPP_Assignment.Pages.Lessons
             using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
             {
                 string query = @"
-                    SELECT
-                        LessonId,
-                        Title,
-                        Description,
-                        Difficulty,
-                        Lessons.CreatedAt,
-                        IsApproved,
-                        Languages.Name AS LanguageName
-                    FROM Lessons
-                    INNER JOIN Languages
-                    ON Lessons.LanguageId = Languages.LanguageId
-                    WHERE IsApproved = 1
-                    ORDER BY Lessons.CreatedAt DESC
-                ";
+            SELECT
+                L.LessonId,
+                L.Title,
+                L.Description,
+                L.Difficulty,
+                L.CreatedAt,
+                L.IsApproved,
+                Lang.Name AS LanguageName,
+                ISNULL(R.AverageRating, 0) AS AverageRating,
+                ISNULL(R.TotalRatings, 0) AS TotalRatings
+            FROM Lessons L
+            INNER JOIN Languages Lang ON L.LanguageId = Lang.LanguageId
+            LEFT JOIN vw_LessonAverageRatings R ON R.LessonId = L.LessonId
+            WHERE L.IsApproved = 1
+            ORDER BY L.CreatedAt DESC
+        ";
 
                 using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                 {
@@ -51,11 +53,9 @@ namespace Vocademy___WAPP_Assignment.Pages.Lessons
             }
 
             LessonCardTable.DataSource = cardTable;
-
             LessonCardTable.EntityName = "Lesson";
             LessonCardTable.EntityNameSingular = "Lesson";
             LessonCardTable.KeyField = "LessonID";
-
             LessonCardTable.BindCards();
         }
     }

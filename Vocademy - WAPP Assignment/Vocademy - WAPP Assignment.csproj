@@ -120,16 +120,20 @@
     <Content Include="Controls\Components\ImageInput.html" />
     <Content Include="Controls\Components\Select.ascx" />
     <Content Include="Controls\Components\Table.ascx" />
+    <Content Include="Controls\Errors\403.aspx" />
+    <Content Include="Controls\Errors\404.aspx" />
     <Content Include="Controls\Layout\Footer.ascx" />
     <Content Include="Controls\Layout\Header-Educator.ascx" />
     <Content Include="Controls\Layout\Header.ascx" />
     <Content Include="Controls\Layout\Sidebar.ascx" />
+    <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Pages\Admins\Create.aspx" />
     <Content Include="Pages\Admins\Update.aspx" />
     <Content Include="Pages\Admins\View.aspx" />
     <Content Include="Pages\Admins\ViewAll.aspx" />
     <Content Include="Pages\Auth\Login.aspx" />
+    <Content Include="Pages\Auth\Logout.aspx" />
     <Content Include="Pages\Auth\Register.aspx" />
     <Content Include="Pages\Educators\Create.aspx" />
     <Content Include="Pages\Educators\Update.aspx" />
@@ -223,6 +227,20 @@
     </Compile>
     <Compile Include="Controls\Components\Table.ascx.designer.cs">
       <DependentUpon>Table.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Errors\403.aspx.cs">
+      <DependentUpon>403.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\Errors\403.aspx.designer.cs">
+      <DependentUpon>403.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Errors\404.aspx.cs">
+      <DependentUpon>404.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\Errors\404.aspx.designer.cs">
+      <DependentUpon>404.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controls\Layout\Footer.ascx.cs">
       <DependentUpon>Footer.ascx</DependentUpon>
@@ -318,6 +336,13 @@
     </Compile>
     <Compile Include="Pages\Auth\Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Auth\Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Auth\Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Auth\Register.aspx.cs">
       <DependentUpon>Register.aspx</DependentUpon>

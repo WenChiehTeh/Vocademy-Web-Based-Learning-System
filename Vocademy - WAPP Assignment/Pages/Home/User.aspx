@@ -76,18 +76,18 @@
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="p-5 rounded-xl bg-[var(--bg)]">
-                    <p class="text-sm text-[var(--text-muted)]">Word</p>
+                <div class="p-5 rounded-xl bg-[var(--bg)] card">
+                    <p class="text-sm font-semibold text-[var(--text-muted)]">Word</p>
                     <p id="word" class="text-2xl font-bold text-[var(--primary)] mt-2">-</p>
                 </div>
 
-                <div class="p-5 rounded-xl bg-[var(--bg)]">
-                    <p class="text-sm text-[var(--text-muted)]">Meaning</p>
+                <div class="p-5 rounded-xl bg-[var(--bg)] card">
+                    <p class="text-sm font-semibold text-[var(--text-muted)]">Meaning</p>
                     <p id="meaning" class="mt-2 text-[var(--text)]">-</p>
                 </div>
 
-                <div class="p-5 rounded-xl bg-[var(--bg)]">
-                    <p class="text-sm text-[var(--text-muted)]">Example</p>
+                <div class="p-5 rounded-xl bg-[var(--bg)] card">
+                    <p class="text-sm font-semibold text-[var(--text-muted)]">Example</p>
                     <p id="example" class="italic mt-2 text-[var(--text)]">-</p>
                 </div>
             </div>

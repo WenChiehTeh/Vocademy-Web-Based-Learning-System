@@ -420,28 +420,19 @@
         switch (question.type) {
 
             case 'text':
-
-                card.querySelector('.question-text').value =
-                    question.question || '';
-
+                card.querySelector('.question-text').value = question.question || '';
                 break;
 
             case 'image':
-
-                card.querySelector('.image-caption').value =
-                    question.caption || '';
-
+                card.dataset.filepath = question.filePath || '';   // ← add this
+                card.querySelector('.image-caption').value = question.caption || '';
                 loadExistingImage(card, question);
-
                 break;
 
             case 'audio':
-
-                card.querySelector('.audio-caption').value =
-                    question.caption || '';
-
+                card.dataset.filepath = question.filePath || '';   // ← add this
+                card.querySelector('.audio-caption').value = question.caption || '';
                 loadExistingAudio(card, question);
-
                 break;
         }
 
@@ -748,7 +739,8 @@
                 question: question,
                 caption: caption,
                 choices: choices,
-                correctIndex: correctIndex
+                correctIndex: correctIndex,
+                filePath: card.dataset.filepath || null
             });
         });
 

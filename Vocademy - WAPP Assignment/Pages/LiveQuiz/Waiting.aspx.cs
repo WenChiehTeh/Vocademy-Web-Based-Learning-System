@@ -16,6 +16,12 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("~/Pages/Auth/Login.aspx");
+                return;
+
+            }
             if (IsPostBack)
             {
                 return;

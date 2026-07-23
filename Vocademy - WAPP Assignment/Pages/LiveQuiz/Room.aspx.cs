@@ -17,6 +17,12 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
         private readonly string DATABASE_KEY = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("~/Pages/Auth/Login.aspx");
+                return;
+            }
+
             if (IsPostBack)
                 return;
 
@@ -132,16 +138,16 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
 
                 SqlCommand command =
                     new SqlCommand(@"
-                    SELECT
-                        u.Username
-                    FROM RoomParticipants rp
-                    INNER JOIN Users u
-                        ON rp.UserId = u.UserId
-                    INNER JOIN QuizRooms qr
-                        ON rp.RoomId = qr.RoomId
-                    WHERE qr.RoomCode = @RoomCode
-                    ORDER BY rp.JoinedAt
-                ", connection);
+            SELECT
+                u.Username
+            FROM RoomParticipants rp
+            INNER JOIN Users u
+                ON rp.UserId = u.UserId
+            INNER JOIN QuizRooms qr
+                ON rp.RoomId = qr.RoomId
+            WHERE qr.RoomCode = @RoomCode
+            ORDER BY rp.JoinedAt
+        ", connection);
 
                 command.Parameters.AddWithValue("@RoomCode", roomCode);
 
@@ -154,22 +160,26 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
                 {
                     count++;
                     html += $@"
-                        <div class='
-                                flex items-center gap-3
-                                p-3
-                                card
-                                rounded-[var(--square)]
-                            '>
+                <div class='
+                        card
+                        flex items-center gap-3
+                        w-full
+                        px-4 py-3
+                        bg-gradient gradient-hover
+                        text-left text-[var(--text)]
+                        rounded-[var(--square)] border-[var(--border)]
+                        transition-all duration-150
+                    '>
 
-                            <i data-lucide=""user-round""
-                               class=""w-4 h-4 text-[var(--primary)]"">
-                            </i>
+                    <i data-lucide=""user-round""
+                       class=""w-4 h-4 text-[var(--primary)]"">
+                    </i>
 
-                            <span class='font-medium text-[var(--text)]'>
-                                {reader["Username"]}
-                            </span>
+                    <span>
+                        {reader["Username"]}
+                    </span>
 
-                        </div>";
+                </div>";
                 }
 
                 participantList.InnerHtml = html;

@@ -29,21 +29,30 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
             using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
             {
                 string query = @"
-                    SELECT
-                        QuizId,
-                        Title,
-                        Description,
-                        Difficulty,
-                        Quizzes.CreatedAt,
-                        Quizzes.LanguageId,
-                        IsApproved,
-                        Name AS LanguageName
-                    FROM Quizzes
-                    INNER JOIN Languages
-                    ON Quizzes.LanguageId = Languages.LanguageId
-                    WHERE IsApproved = 1
-                    ORDER BY Quizzes.CreatedAt DESC
-                ";
+            SELECT
+                Q.QuizId,
+                Q.Title,
+                Q.Description,
+                Q.Difficulty,
+                Q.CreatedAt,
+                Q.LanguageId,
+                Q.IsApproved,
+                Lang.Name AS LanguageName,
+                ISNULL(R.AverageRating, 0) AS AverageRating,
+                ISNULL(R.TotalRatings, 0) AS TotalRatings,
+                ISNULL(A.AttemptCount, 0) AS AttemptCount
+            FROM Quizzes Q
+            INNER JOIN Languages Lang ON Q.LanguageId = Lang.LanguageId
+            LEFT JOIN vw_QuizAverageRatings R ON R.QuizId = Q.QuizId
+            LEFT JOIN (
+                SELECT QuizId, COUNT(*) AS AttemptCount
+                FROM UserQuizAttempts
+                WHERE CompletedAt IS NOT NULL
+                GROUP BY QuizId
+            ) A ON A.QuizId = Q.QuizId
+            WHERE Q.IsApproved = 1
+            ORDER BY Q.CreatedAt DESC
+        ";
 
                 using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                 {
@@ -52,11 +61,9 @@ namespace Vocademy___WAPP_Assignment.Pages.LiveQuiz
             }
 
             QuizCardTable.DataSource = cardTable;
-
             QuizCardTable.EntityName = "Quizze";
             QuizCardTable.EntityNameSingular = "Quiz";
             QuizCardTable.KeyField = "QuizId";
-
             QuizCardTable.BindCards();
         }
     }

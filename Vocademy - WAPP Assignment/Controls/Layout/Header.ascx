@@ -50,7 +50,7 @@
                 text-[var(--text)] font-semibold hover:bg-[var(--bg-dark)]
                 rounded-[var(--radius)]  transition
 
-                <%= Request.Path.Contains("Room")
+                <%= Request.Path.Contains("Room") || Request.Path.Contains("LiveQuiz/Browse")
                     ? "bg-[var(--bg-dark)] hover:bg-[var(--bg-dark)] text-[var(--text)]"
                     : "hover:bg-[var(--bg)]" %>
             "
@@ -110,7 +110,7 @@
         <% if (Session["UserId"] != null)
             { %>
             <a
-                href='<%= ResolveUrl("~/Pages/Auth/Login.aspx") %>'
+                href='<%= ResolveUrl("~/Pages/Auth/Logout.aspx") %>'
                 class="
                     p-1
                     rounded-[var(--square)]
@@ -184,18 +184,13 @@
         <div class="p-3">
             <div 
                 class="
-                    flex items-center justify-between
+                    flex items-center justify-center
                     px-3 py-2
                     box-shadow bg-[var(--bg-light)]
                     rounded-[var(--square)]">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 bg-indigo-500 rounded-md flex items-center justify-center">
-                        <span class="text-white text-sm font-bold">A</span>
-                    </div>
                     <div>
                         <p class="text-3xl text-[var(--primary)] font-bold tracking-tight">Vocademy</p>
                     </div>
-                </div>
             </div>
         </div>
 

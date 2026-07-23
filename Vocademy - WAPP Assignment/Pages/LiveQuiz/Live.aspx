@@ -32,6 +32,7 @@
         <div class="card rounded-[var(--radius)] p-6 mb-4">
             <p class="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-widest mb-3"
                id="questionCounter"></p>
+            <div id="questionMedia" class="mb-4"></div>
             <p class="text-xl font-semibold text-[var(--text)] leading-snug"
                id="questionText"></p>
         </div>
@@ -49,6 +50,7 @@
         <div class="card rounded-[var(--radius)] p-6 mb-4">
             <p class="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-widest mb-3"
                id="revealCounter"></p>
+            <div id="revealMedia" class="mb-4"></div>
             <p class="text-xl font-semibold text-[var(--text)] leading-snug"
                id="revealQuestionText"></p>
         </div>
@@ -106,8 +108,14 @@
 
             <div id="finalList" class="space-y-2 mb-6"></div>
 
-            <a href="/Pages/Quiz/Browse.aspx"
-               class="inline-block px-6 py-2 rounded-[var(--radius)] font-semibold text-white bg-[var(--primary)]">
+            <a href="/Pages/Quizzes/Browse.aspx"
+               class="
+                    px-6 py-3
+                    bg-[var(--primary)] hover:bg-[var(--secondary)]
+                    font-semibold text-sm text-[var(--bg-light)]
+                    rounded-[var(--radius)] button-shadow
+                    cursor-pointer transition duration-200
+                ">
                 Back to Home
             </a>
 
@@ -170,13 +178,14 @@
 
         document.getElementById('questionText').textContent = q.questionText;
 
+        renderQuestionMedia('questionMedia', q);
+
         var grid = document.getElementById('choicesGrid');
         grid.innerHTML = '';
         q.choices.forEach(function (c) {
             var btn = document.createElement('button');
             btn.className = 'choice-btn card p-4 rounded-[var(--square)] text-left ' +
-                'border border-[var(--border)] hover:border-[var(--primary)] ' +
-                'transition-colors duration-150 font-medium text-[var(--text)]';
+                'transition-colors duration-150 font-medium text-[var(--text)] gradient-hover';
             btn.dataset.choiceId = c.choiceId;
             btn.textContent = c.choiceText;
             btn.addEventListener('click', onChoiceClick);
@@ -212,6 +221,7 @@
     function startTimer() {
         clearInterval(timerHandle);
         var seconds = ROOM.questionTimerSeconds;
+        var thisIndex = ROOM.currentQuestionIndex; // remember which question this countdown belongs to
         document.getElementById('timerDisplay').textContent = seconds;
 
         timerHandle = setInterval(function () {
@@ -219,9 +229,88 @@
             document.getElementById('timerDisplay').textContent = seconds;
             if (seconds <= 0) {
                 clearInterval(timerHandle);
-                hub.server.timeUp(ROOM.roomCode);
+                hub.server.timeUp(ROOM.roomCode, thisIndex);
             }
         }, 1000);
+    }
+
+    function renderQuestionMedia(containerId, q) {
+        var container = document.getElementById(containerId);
+
+        // stop any audio that's mid-playback before we tear it down
+        var oldAudio = container.querySelector('audio');
+        if (oldAudio) oldAudio.pause();
+
+        container.innerHTML = '';
+
+        if (q.type === 'image' && q.filePath) {
+            var wrap = document.createElement('div');
+            wrap.className = 'space-y-3';
+
+            var img = document.createElement('img');
+            img.src = q.filePath;
+            img.className = 'max-h-72 w-full rounded-xl border border-[var(--border)] object-cover';
+            wrap.appendChild(img);
+
+            if (q.caption) {
+                var caption = document.createElement('p');
+                caption.className = 'text-center text-sm italic text-[var(--text-muted)]';
+                caption.textContent = q.caption;
+                wrap.appendChild(caption);
+            }
+
+            container.appendChild(wrap);
+
+        } else if (q.type === 'audio' && q.filePath) {
+            var row = document.createElement('div');
+            row.className = 'flex items-center gap-4 px-4 py-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)]';
+
+            var audio = document.createElement('audio');
+            audio.src = q.filePath;
+            audio.className = 'hidden';
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'audio-play-btn w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition bg-[var(--primary)] text-[var(--bg-light)]';
+            btn.innerHTML = '<i data-lucide="play" class="w-[18px] h-[18px]"></i>';
+
+            btn.addEventListener('click', function () {
+                var icon = btn.querySelector('i');
+                if (audio.paused) {
+                    audio.play();
+                    icon.setAttribute('data-lucide', 'pause');
+                } else {
+                    audio.pause();
+                    icon.setAttribute('data-lucide', 'play');
+                }
+                lucide.createIcons();
+            });
+
+            audio.addEventListener('ended', function () {
+                btn.querySelector('i').setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+            });
+
+            var textWrap = document.createElement('div');
+            textWrap.className = 'min-w-0';
+
+            if (q.caption) {
+                var audioCaption = document.createElement('p');
+                audioCaption.className = 'text-sm font-medium truncate text-[var(--text)]';
+                audioCaption.textContent = q.caption;
+                textWrap.appendChild(audioCaption);
+            }
+
+            var tapLabel = document.createElement('p');
+            tapLabel.className = 'text-xs text-[var(--text-muted)]';
+            tapLabel.textContent = 'Tap to listen';
+            textWrap.appendChild(tapLabel);
+
+            row.appendChild(audio);
+            row.appendChild(btn);
+            row.appendChild(textWrap);
+            container.appendChild(row);
+        }
     }
 
     /* ── PHASE 2: Reveal ── */
@@ -234,6 +323,8 @@
         document.getElementById('revealCounter').textContent =
             'Question ' + (idx + 1) + ' of ' + ROOM.questions.length;
         document.getElementById('revealQuestionText').textContent = q.questionText;
+
+        renderQuestionMedia('revealMedia', q);
 
         var grid = document.getElementById('revealChoicesGrid');
         grid.innerHTML = '';
@@ -301,7 +392,6 @@
         lucide.createIcons();
     }
 
-    /* ── PHASE 3: Leaderboard ── */
     function renderLeaderboard(participants, isFinal) {
         var subtitle = isFinal
             ? 'Final results'
@@ -312,22 +402,30 @@
         var list = document.getElementById('leaderboardList');
         list.innerHTML = '';
 
-        var medals = ['🥇', '🥈', '🥉'];
-
         participants.forEach(function (p, i) {
             var row = document.createElement('div');
-            row.className = 'flex items-center gap-3 p-3 rounded-[var(--square)] ' +
-                (p.userId === ROOM.currentUserId
-                    ? 'bg-[color-mix(in_oklch,var(--primary)_8%,var(--bg))] border border-[var(--primary)]'
-                    : 'bg-[var(--bg-dark)]');
+            row.className = 'flex items-center gap-3 p-3 rounded-[var(--square)] card';
 
-            var rank = i < 3 ? medals[i] : (i + 1) + '.';
-            var isYou = p.userId === ROOM.currentUserId ? ' <span class="text-xs text-[var(--primary)] font-semibold">(you)</span>' : '';
+            var rankClass = '';
+            if (i === 0) rankClass = 'text-yellow-500';
+            else if (i === 1) rankClass = 'text-gray-400';
+            else if (i === 2) rankClass = 'text-amber-700';
+
+            var isYou = p.userId === ROOM.currentUserId
+                ? ' <span class="text-xs text-[var(--primary)] font-semibold">(you)</span>'
+                : '';
 
             row.innerHTML =
-                '<span class="w-8 text-center font-bold text-lg">' + rank + '</span>' +
-                '<span class="flex-1 font-medium text-[var(--text)]">' + escHtml(p.username) + isYou + '</span>' +
-                '<span class="font-bold tabular-nums text-[var(--primary)]">' + p.score + ' pts</span>';
+                '<span class="w-8 text-center font-bold text-lg ' + rankClass + '">' +
+                (i + 1) +
+                '</span>' +
+                '<span class="flex-1 font-medium text-[var(--text)]">' +
+                escHtml(p.username) +
+                isYou +
+                '</span>' +
+                '<span class="font-bold tabular-nums text-[var(--primary)]">' +
+                p.score +
+                ' pts</span>';
 
             list.appendChild(row);
         });
@@ -347,22 +445,15 @@
        ════════════════════════════════════════════════════════════ */
 
     hub.client.showReveal = function (correctChoiceId) {
-        // guard: ignore duplicate reveal calls for the same question
         if (revealedForIndex === ROOM.currentQuestionIndex) return;
         revealedForIndex = ROOM.currentQuestionIndex;
 
-        var myWasCorrect = false;
-        if (myChoiceId !== null) {
-            var q = ROOM.questions[ROOM.currentQuestionIndex];
-            myWasCorrect = q.choices.some(function (c) {
-                return c.choiceId === correctChoiceId && c.isCorrect;
-            });
-        }
+        var myWasCorrect = (myChoiceId !== null && myChoiceId === correctChoiceId);
         renderReveal(correctChoiceId, myWasCorrect);
 
         clearTimeout(pendingTimeout);
         pendingTimeout = setTimeout(function () {
-            hub.server.advanceQuestion(ROOM.roomCode, ROOM.currentQuestionIndex);
+            hub.server.requestLeaderboard(ROOM.roomCode, false);
         }, 3000);
     };
 
@@ -374,7 +465,7 @@
         if (!isFinal) {
             clearTimeout(pendingTimeout);
             pendingTimeout = setTimeout(function () {
-                hub.server.advanceQuestion(ROOM.roomCode);
+                hub.server.advanceQuestion(ROOM.roomCode, ROOM.currentQuestionIndex);
             }, 3000);
         }
     };
