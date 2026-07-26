@@ -115,7 +115,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Auth
             Session["UserName"] = username;
             Session["Role"] = roleName;
 
-            Response.Redirect("~/Home.aspx");
+            Response.Redirect("~/Pages/Home/User.aspx");
         }
 
         private void showError(string message)
