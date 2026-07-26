@@ -152,8 +152,8 @@
                         OnClick="updateUser"
                     >
         
-                        <i data-lucide="plus" width="20" height="20"></i>
-                        <span class="font-semibold">Create</span>
+                        <i data-lucide="edit" width="20" height="20"></i>
+                        <span class="font-semibold">Update</span>
 
                     </asp:LinkButton>
                 </div>

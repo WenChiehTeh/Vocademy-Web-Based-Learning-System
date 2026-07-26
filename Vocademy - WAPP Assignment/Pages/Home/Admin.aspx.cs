@@ -57,13 +57,13 @@ namespace Vocademy___WAPP_Assignment.Pages.Home
                     (
                         SELECT COUNT(*)
                         FROM Quizzes
-                        WHERE IsApproved = 0
+                        WHERE IsApproved IS NULL
                     ) AS PendingQuizzes,
 
                     (
                         SELECT COUNT(*)
                         FROM Lessons
-                        WHERE ISNULL(IsApproved,0) = 0
+                        WHERE IsApproved IS NULL
                     ) AS PendingLessons
                 ", connection))
                 {
@@ -168,7 +168,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Home
                         ON Quizzes.CreatedBy = Users.UserId
                     INNER JOIN Languages
                         ON Quizzes.LanguageId = Languages.LanguageId
-                    WHERE Quizzes.IsApproved = 0
+                    WHERE Quizzes.IsApproved IS NULL
                     ORDER BY Quizzes.CreatedAt DESC
                 ", connection))
                 {
@@ -202,7 +202,7 @@ namespace Vocademy___WAPP_Assignment.Pages.Home
                         ON Lessons.CreatedBy = Users.UserId
                     INNER JOIN Languages
                         ON Lessons.LanguageId = Languages.LanguageId
-                    WHERE ISNULL(Lessons.IsApproved,0) = 0
+                    WHERE Lessons.IsApproved IS NULL
                     ORDER BY Lessons.CreatedAt DESC
                 ", connection))
                 {

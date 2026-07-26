@@ -582,7 +582,7 @@
     });
 
         skipBtn.addEventListener('click', function () {
-            window.location.href = '/Pages/Quizzes/Index.aspx';
+            window.location.href = '/Pages/Quizzes/Browse.aspx';
         });
     }
 

@@ -155,7 +155,7 @@
         </button>
         
         <a
-            href='<%= ResolveUrl("~/Pages/Auth/Login.aspx") %>'
+            href='<%= ResolveUrl("~/Pages/Auth/Logout.aspx") %>'
             class="
                 p-1
                 rounded-[var(--square)]
@@ -218,7 +218,7 @@
                 </a>
 
                 <a
-                    href="<%= ResolveUrl("#") %>"
+                    href="<%= ResolveUrl("/Pages/LiveQuiz/Join.aspx") %>"
                     class="
                         flex items-center gap-3
                         p-1 pl-2
@@ -237,7 +237,7 @@
                 </a>
 
                 <a
-                    href="<%= ResolveUrl("#") %>"
+                    href="<%= ResolveUrl("/Pages/LiveQuiz/Browse.aspx") %>"
                     class="
                         flex items-center gap-3
                         p-1 pl-2
@@ -246,7 +246,7 @@
                         rounded-[var(--square)]
                         transition
 
-                        <%= Request.Path.Contains("Create")
+                        <%= Request.Path.Contains("Room") || Request.Path.Contains("LiveQuiz/Browse")
                         ? "bg-[var(--primary)] hover:bg-[var(--primary)] text-[var(--bg)]"
                         : "hover:bg-[var(--bg-light)]" %>
                     "

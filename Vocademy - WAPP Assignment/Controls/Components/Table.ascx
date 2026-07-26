@@ -100,7 +100,7 @@
                 AutoGenerateColumns="false"
                 AllowSorting="true"
                 AllowPaging="true"
-                PageSize="2"
+                PageSize="10"
                 OnSorting="GridSorting"
                 OnRowCommand="GridRowCommand"
                 DataKeyNames="ID"

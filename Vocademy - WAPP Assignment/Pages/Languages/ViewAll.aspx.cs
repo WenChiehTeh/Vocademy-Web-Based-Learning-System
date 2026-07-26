@@ -39,25 +39,17 @@ namespace Vocademy___WAPP_Assignment.Pages.Languages
                     Name = "Edit",
                     Icon = "pencil",
                     ColorClass = "text-[var(--warning)]"
-                },
+                },  
 
                 new TableAction
                 {
-                    Name = "Deactivate",
-                    Icon = "ban",
+                    Name = "ToggleStatus",
+                    Icon = "toggle-left",
                     ColorClass = "text-[var(--warning)]",
                     UseModal = true,
-                    ModalTitle = "Deactivate this language?",
-                    ModalBody = "Are you sure you want to deactivate this language? All quizzes and lessons for this language will be hidden temporarily",
-                    ModalButtonText = "Deactivate",
-                },
-
-                new TableAction
-                {
-                    Name = "Delete",
-                    Icon = "trash",
-                    ColorClass = "text-[var(--danger)]",
-                    UseModal = true,
+                    ModalTitle = "Toggle language status?",
+                    ModalBody = "This will activate the language if it's inactive, or deactivate it if it's active. Quizzes and lessons for this language will be shown or hidden accordingly.",
+                    ModalButtonText = "Confirm",
                 },
             };
 
@@ -107,8 +99,8 @@ namespace Vocademy___WAPP_Assignment.Pages.Languages
         {
             switch (tableEvent.Action)
             {
-                case "Deactivate":
-                    deactivateLanguage(tableEvent.Id);
+                case "ToggleStatus":
+                    toggleLanguageStatus(tableEvent.Id);
                     break;
 
                 case "Delete":
@@ -117,25 +109,44 @@ namespace Vocademy___WAPP_Assignment.Pages.Languages
             }
         }
 
-        private void deactivateLanguage(int languageId)
+        private void toggleLanguageStatus(int languageId)
         {
-            using (SqlConnection connection =
-                new SqlConnection(DATABASE_KEY))
+            using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
             {
                 string query = @"
             UPDATE Languages
-            SET IsActive = 0,
+            SET IsActive = CASE WHEN IsActive = 1 THEN 0 ELSE 1 END,
                 UpdatedAt = GETDATE()
             WHERE LanguageId = @LanguageId
         ";
 
-                using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue(
-                        "@LanguageId",
-                        languageId
-                    );
+                    command.Parameters.AddWithValue("@LanguageId", languageId);
+
+                    connection.Open();
+
+                    command.ExecuteNonQuery();
+                }
+            }
+
+            getLanguages();
+        }
+
+        private void activateLanguage(int languageId)
+        {
+            using (SqlConnection connection = new SqlConnection(DATABASE_KEY))
+            {
+                string query = @"
+            UPDATE Languages
+            SET IsActive = 1,
+                UpdatedAt = GETDATE()
+            WHERE LanguageId = @LanguageId
+        ";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@LanguageId", languageId);
 
                     connection.Open();
 
